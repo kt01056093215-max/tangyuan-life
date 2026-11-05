@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汤圆大王的个人工作站 — Personal LifeOS Dashboard</title>
+  <!-- Mobile Web App / PWA Fullscreen & Icon Config -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="汤圆大王" />
+  <meta name="theme-color" content="#F7F5F0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjM2NkYxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjQTg1NUY3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0VDNDg5OSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNNTggNTYgTDcyIDM2IEw5MCA1MCBMMTA4IDM2IEwxMjIgNTYgWiIgZmlsbD0iI0ZERTA0NyIvPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTA1IiByPSI0NCIgZmlsbD0iI0ZGRkJFQiIvPgogIDxjaXJjbGUgY3g9Ijc1IiBjeT0iOTgiIHI9IjUiIGZpbGw9IiMxRTI5M0IiLz4KICA8Y2lyY2xlIGN4PSIxMDUiIGN5PSI5OCIgcj0iNSIgZmlsbD0iIzFFMjkzQiIvPgogIDxjaXJjbGUgY3g9IjY2IiBjeT0iMTA4IiByPSI1LjUiIGZpbGw9IiNGNDcyQjYiIG9wYWNpdHk9IjAuNjUiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSIxMDgiIHI9IjUuNSIgZmlsbD0iI0Y0NzJCNiIgb3BhY2l0eT0iMC42NSIvPgogIDxwYXRoIGQ9Ik04MiAxMDggUTkwIDExNiA5OCAxMDgiIHN0cm9rZT0iIzFFMjkzQiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KPC9zdmc+" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjM2NkYxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjQTg1NUY3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0VDNDg5OSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNNTggNTYgTDcyIDM2IEw5MCA1MCBMMTA4IDM2IEwxMjIgNTYgWiIgZmlsbD0iI0ZERTA0NyIvPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTA1IiByPSI0NCIgZmlsbD0iI0ZGRkJFQiIvPgogIDxjaXJjbGUgY3g9Ijc1IiBjeT0iOTgiIHI9IjUiIGZpbGw9IiMxRTI5M0IiLz4KICA8Y2lyY2xlIGN4PSIxMDUiIGN5PSI5OCIgcj0iNSIgZmlsbD0iIzFFMjkzQiIvPgogIDxjaXJjbGUgY3g9IjY2IiBjeT0iMTA4IiByPSI1LjUiIGZpbGw9IiNGNDcyQjYiIG9wYWNpdHk9IjAuNjUiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSIxMDgiIHI9IjUuNSIgZmlsbD0iI0Y0NzJCNiIgb3BhY2l0eT0iMC42NSIvPgogIDxwYXRoIGQ9Ik04MiAxMDggUTkwIDExNiA5OCAxMDgiIHN0cm9rZT0iIzFFMjkzQiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KPC9zdmc+" />
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIuaxpOWchuWkp+eOi+eahOS4quS6uuW3peS9nOermSIsICJzaG9ydF9uYW1lIjogIuaxpOWchuWkp+eOiyIsICJzdGFydF91cmwiOiAiLi8iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI0Y3RjVGMCIsICJ0aGVtZV9jb2xvciI6ICIjNjM2NkYxIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0F4T0RBZ01UZ3dJajRLSUNBOFpHVm1jejRLSUNBZ0lEeHNhVzVsWVhKSGNtRmthV1Z1ZENCcFpEMGlZbWNpSUhneFBTSXdKU0lnZVRFOUlqQWxJaUI0TWowaU1UQXdKU0lnZVRJOUlqRXdNQ1VpUGdvZ0lDQWdJQ0E4YzNSdmNDQnZabVp6WlhROUlqQWxJaUJ6ZEc5d0xXTnZiRzl5UFNJak5qTTJOa1l4SWk4K0NpQWdJQ0FnSUR4emRHOXdJRzltWm5ObGREMGlOVEFsSWlCemRHOXdMV052Ykc5eVBTSWpRVGcxTlVZM0lpOCtDaUFnSUNBZ0lEeHpkRzl3SUc5bVpuTmxkRDBpTVRBd0pTSWdjM1J2Y0MxamIyeHZjajBpSTBWRE5EZzVPU0l2UGdvZ0lDQWdQQzlzYVc1bFlYSkhjbUZrYVdWdWRENEtJQ0E4TDJSbFpuTStDaUFnUEhKbFkzUWdkMmxrZEdnOUlqRTRNQ0lnYUdWcFoyaDBQU0l4T0RBaUlISjRQU0kwTWlJZ1ptbHNiRDBpZFhKc0tDTmlaeWtpTHo0S0lDQThjR0YwYUNCa1BTSk5OVGdnTlRZZ1REY3lJRE0ySUV3NU1DQTFNQ0JNTVRBNElETTJJRXd4TWpJZ05UWWdXaUlnWm1sc2JEMGlJMFpFUlRBME55SXZQZ29nSUR4amFYSmpiR1VnWTNnOUlqa3dJaUJqZVQwaU1UQTFJaUJ5UFNJME5DSWdabWxzYkQwaUkwWkdSa0pGUWlJdlBnb2dJRHhqYVhKamJHVWdZM2c5SWpjMUlpQmplVDBpT1RnaUlISTlJalVpSUdacGJHdzlJaU14UlRJNU0wSWlMejRLSUNBOFkybHlZMnhsSUdONFBTSXhNRFVpSUdONVBTSTVPQ0lnY2owaU5TSWdabWxzYkQwaUl6RkZNamt6UWlJdlBnb2dJRHhqYVhKamJHVWdZM2c5SWpZMklpQmplVDBpTVRBNElpQnlQU0kxTGpVaUlHWnBiR3c5SWlOR05EY3lRallpSUc5d1lXTnBkSGs5SWpBdU5qVWlMejRLSUNBOFkybHlZMnhsSUdONFBTSXhNVFFpSUdONVBTSXhNRGdpSUhJOUlqVXVOU0lnWm1sc2JEMGlJMFkwTnpKQ05pSWdiM0JoWTJsMGVUMGlNQzQyTlNJdlBnb2dJRHh3WVhSb0lHUTlJazA0TWlBeE1EZ2dVVGt3SURFeE5pQTVPQ0F4TURnaUlITjBjbTlyWlQwaUl6RkZNamt6UWlJZ2MzUnliMnRsTFhkcFpIUm9QU0kwSWlCemRISnZhMlV0YkdsdVpXTmhjRDBpY205MWJtUWlJR1pwYkd3OUltNXZibVVpTHo0S1BDOXpkbWMrIiwgInNpemVzIjogIjE5MngxOTIgNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUifV19" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- FontAwesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            cream: {
+              50: '#FAF8F5',
+              100: '#F3EFEA',
+              200: '#E8E2D9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background-color: #F7F5F0;
+      color: #1E293B;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html.dark body {
+      background-color: #0B0F19;
+      color: #F1F5F9;
+    }
+    /* Bento Card Styling */
+    .bento-card {
+      background: #FFFFFF;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.035), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .bento-card:hover {
+      box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+    }
+    html.dark .bento-card {
+      background: #151C2C;
+      border-color: rgba(51, 65, 85, 0.65);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .bento-card:hover {
+      border-color: rgba(71, 85, 105, 0.85);
+      box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.5);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+    /* Water Cup Animation */
+    .water-cup {
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .water-cup:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+    .water-cup:active {
+      transform: scale(0.95);
+    }
+    /* Sticky Note Themes */
+    .memo-yellow {
+      background: #FEF9C3;
+      border-color: #FDE047;
+      color: #713F12;
+    }
+    html.dark .memo-yellow {
+      background: rgba(234, 179, 8, 0.16);
+      border-color: rgba(234, 179, 8, 0.35);
+      color: #FEF08A;
+    }
+    .memo-green {
+      background: #DCFCE7;
+      border-color: #86EFAC;
+      color: #14532D;
+    }
+    html.dark .memo-green {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #BBF7D0;
+    }
+    .memo-blue {
+      background: #E0F2FE;
+      border-color: #7DD3FC;
+      color: #0C4A6E;
+    }
+    html.dark .memo-blue {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(14, 165, 233, 0.35);
+      color: #BAE6FD;
+    }
+    .memo-pink {
+      background: #FCE7F3;
+      border-color: #F9A8D4;
+      color: #831843;
+    }
+    html.dark .memo-pink {
+      background: rgba(236, 72, 153, 0.16);
+      border-color: rgba(236, 72, 153, 0.35);
+      color: #FBCFE8;
+    }
+    /* Pulse Glow for Active Schedule */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+    .schedule-active-dot {
+      animation: pulseRing 2s infinite;
+    }
+    /* Sidebar collapse transition */
+    #sidebar {
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Confirmation / Reset Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bento-card max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="confirmModalTitle" class="text-lg font-bold">确认操作</h3>
+      </div>
+      <p id="confirmModalDesc" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">确定要执行此操作吗？</p>
+      <div class="flex justify-end gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">取消</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white transition">确认执行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEFT COLLAPSIBLE SIDEBAR -->
+  <aside id="sidebar" class="w-full md:w-64 md:min-h-screen bg-white/90 dark:bg-[#111726]/95 border-b md:border-b-0 md:border-r border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between shrink-0 z-30 sticky top-0 backdrop-blur-md">
+    <div>
+      <!-- Brand Header -->
+      <div class="h-16 px-4 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/70">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
+            <i class="fa-solid fa-layer-group text-sm"></i>
+          </div>
+          <div class="sidebar-text leading-tight transition-opacity duration-200">
+            <div class="font-bold text-base tracking-tight text-slate-800 dark:text-white flex items-center gap-1.5">
+              汤圆大王 <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/50">专属工作站</span>
+            </div>
+            <p class="text-[11px] text-slate-400 dark:text-slate-500 truncate">汤圆大王的个人工作站 🍡</p>
+          </div>
+        </div>
+        <!-- Desktop Collapse Toggle -->
+        <button id="sidebarCollapseBtn" type="button" title="折叠/展开侧边栏" class="hidden md:flex w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 items-center justify-center text-slate-500 dark:text-slate-400 transition">
+          <i id="sidebarCollapseIcon" class="fa-solid fa-angles-left text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-3 flex md:flex-col gap-1.5 overflow-x-auto md:overflow-x-visible">
+        <button type="button" data-nav="overview" class="nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all shrink-0 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">
+          <i class="fa-solid fa-table-columns w-5 text-center text-base"></i>
+          <span class="sidebar-text">总览看板</span>
+          <span class="sidebar-text ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-indigo-100/80 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300">Bento</span>
+        </button>
+
+        <button type="button" data-nav="quotes" class="nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all shrink-0">
+          <i class="fa-solid fa-feather-pointed w-5 text-center text-base"></i>
+          <span class="sidebar-text">文案金句库</span>
+          <span id="navQuotesCount" class="sidebar-text ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0</span>
+        </button>
+
+        <button type="button" data-nav="finance" class="nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all shrink-0">
+          <i class="fa-solid fa-wallet w-5 text-center text-base"></i>
+          <span class="sidebar-text">账单明细</span>
+          <span id="navFinanceCount" class="sidebar-text ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0</span>
+        </button>
+
+        <button type="button" data-nav="data" class="nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all shrink-0">
+          <i class="fa-solid fa-database w-5 text-center text-base"></i>
+          <span class="sidebar-text">数据管理</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer Summary & Quick Backup -->
+    <div class="hidden md:flex flex-col gap-3 p-3.5 border-t border-slate-100 dark:border-slate-800/70">
+      <div class="sidebar-text p-3 rounded-xl bg-cream-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+          <span>本地存储状态</span>
+          <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 实时同步
+          </span>
+        </div>
+        <div class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between">
+          <span>存储体积</span>
+          <span id="storageSizeBadge" class="font-mono">0 KB</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="sidebarExportBtn" type="button" title="导出 JSON 备份" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+          <i class="fa-solid fa-download"></i>
+          <span class="sidebar-text">导出</span>
+        </button>
+        <button id="sidebarImportBtn" type="button" title="导入 JSON 备份" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+          <i class="fa-solid fa-upload"></i>
+          <span class="sidebar-text">导入</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+
+  <!-- RIGHT MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- 1. TOP STATUS BAR -->
+    <header class="sticky top-0 z-20 bg-[#F7F5F0]/85 dark:bg-[#0B0F19]/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 px-4 lg:px-7 py-3">
+      <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
+
+        <!-- Left: Dynamic Greeting & Real-time Clock -->
+        <div class="flex items-center gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="greetingText" class="text-lg sm:text-xl font-bold tracking-tight text-slate-800 dark:text-white">早上好，汤圆大王 🍡✨</h1>
+              <span id="currentViewBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-100/80 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">总览看板</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <i class="fa-regular fa-calendar"></i>
+              <span id="realtimeDate">2026年10月29日 星期四</span>
+              <span class="text-slate-300 dark:text-slate-700">|</span>
+              <i class="fa-regular fa-clock"></i>
+              <span id="realtimeClock" class="font-mono font-semibold text-slate-700 dark:text-slate-200">09:00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center/Right Controls: Today Progress + Mini Pomodoro + Quick Backup + Theme Toggle -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+
+          <!-- Today's Completion Progress Bar -->
+          <div class="bg-white dark:bg-[#151C2C] border border-slate-200/80 dark:border-slate-800 rounded-2xl px-3.5 py-2 flex items-center gap-3 shadow-xs">
+            <div class="text-xs">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <span class="font-medium text-slate-500 dark:text-slate-400">今日完成度</span>
+                <span id="dailyCompletionPercent" class="font-mono font-bold text-indigo-600 dark:text-indigo-400">0%</span>
+              </div>
+              <div class="w-28 sm:w-36 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="dailyCompletionBar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div id="dailyCompletionDetail" class="text-[11px] font-mono text-slate-400 dark:text-slate-500 hidden sm:block">0/0 项</div>
+          </div>
+
+          <!-- Interactive Mini Pomodoro Timer -->
+          <div class="bg-white dark:bg-[#151C2C] border border-slate-200/80 dark:border-slate-800 rounded-2xl px-3.5 py-1.5 flex items-center gap-2.5 shadow-xs">
+            <div class="flex items-center gap-1.5">
+              <span id="pomoStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">番茄钟</span>
+            </div>
+            <span id="pomoTimeDisplay" class="font-mono font-bold text-sm sm:text-base text-slate-800 dark:text-white tracking-wider min-w-[54px] text-center">25:00</span>
+            <div class="flex items-center gap-1">
+              <button id="pomoToggleBtn" type="button" title="开始/暂停番茄钟" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xs transition">
+                <i id="pomoToggleIcon" class="fa-solid fa-play"></i>
+              </button>
+              <button id="pomoResetBtn" type="button" title="重置 25 分钟" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Export / Import Quick Buttons -->
+          <div class="hidden xl:flex items-center gap-1.5">
+            <button id="topExportBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#151C2C] border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 flex items-center gap-1.5 transition shadow-xs">
+              <i class="fa-solid fa-file-export text-indigo-500"></i>
+              <span>导出数据 (JSON)</span>
+            </button>
+            <button id="topImportBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#151C2C] border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 flex items-center gap-1.5 transition shadow-xs">
+              <i class="fa-solid fa-file-import text-emerald-500"></i>
+              <span>导入数据 (JSON)</span>
+            </button>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" type="button" title="切换深色/浅色模式" class="w-10 h-10 rounded-2xl bg-white dark:bg-[#151C2C] border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 flex items-center justify-center text-slate-700 dark:text-amber-300 shadow-xs transition">
+            <i id="themeToggleIcon" class="fa-solid fa-moon text-sm"></i>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 p-4 lg:p-7 max-w-[1600px] w-full mx-auto">
+
+      <!-- BENTO GRID CONTAINER -->
+      <div id="bentoGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5 items-start">
+
+        <!-- ==========================================
+             MODULE 2: DAILY HABIT TRACKER (Water + Custom Habits)
+             Spans 5 columns on XL
+        =========================================== -->
+        <section id="moduleHabits" data-section="overview" class="bento-card xl:col-span-5 p-5 flex flex-col gap-5">
+          <!-- Card Header -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                <i class="fa-solid fa-fire-flame-curved text-base"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base text-slate-800 dark:text-white">每日打卡区 · Habit Tracker</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500">微习惯复利：饮水追踪与连续打卡</p>
+              </div>
+            </div>
+            <span id="habitsDoneSummary" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">0/0 已完成</span>
+          </div>
+
+          <!-- Sub-box 2A: Water Tracker (8 Cups) -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50/90 via-cyan-50/50 to-white dark:from-sky-950/40 dark:via-slate-900/60 dark:to-slate-900 border border-sky-100 dark:border-sky-900/50">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-glass-water-droplet text-sky-500"></i>
+                <span class="text-sm font-bold text-slate-800 dark:text-slate-100">今日喝水打卡</span>
+                <span class="text-[11px] text-sky-600 dark:text-sky-400 bg-sky-100/80 dark:bg-sky-900/50 px-2 py-0.5 rounded-full">250ml / 杯</span>
+              </div>
+              <div class="text-right">
+                <span id="waterCurrentMl" class="font-mono font-bold text-sm text-sky-600 dark:text-sky-400">1250</span>
+                <span class="font-mono text-xs text-slate-400"> / 2000ml</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Water Progress Bar -->
+            <div class="w-full h-2 bg-sky-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3.5">
+              <div id="waterProgressBar" class="h-full bg-gradient-to-r from-sky-400 to-blue-500 rounded-full transition-all duration-300" style="width: 62.5%"></div>
+            </div>
+
+            <!-- 8 Interactive Cups Grid -->
+            <div id="waterCupsContainer" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Sub-box 2B: Custom Habits List & Add Form -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">核心习惯养成 (附最近 7 天状态)</span>
+            </div>
+
+            <!-- Add New Habit Form -->
+            <form id="addHabitForm" class="flex items-center gap-2">
+              <input id="habitNameInput" type="text" placeholder="新增打卡项（如：阅读 30 分钟、冥想）..." required class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100" />
+              <input id="habitUnitInput" type="text" placeholder="单位(道/页/次)" value="次" class="w-24 px-2.5 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100" />
+              <button type="submit" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shrink-0 transition flex items-center gap-1">
+                <i class="fa-solid fa-plus"></i> 添加
+              </button>
+            </form>
+
+            <!-- Habits Container -->
+            <div id="habitsListContainer" class="flex flex-col gap-2.5 max-h-[380px] overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 3: TO-DO LIST
+             Spans 4 columns on XL
+        =========================================== -->
+        <section id="moduleTodos" data-section="overview" class="bento-card xl:col-span-4 p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i class="fa-solid fa-list-check text-base"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base text-slate-800 dark:text-white">待办事项 · To-Do List</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500">按优先级推进今日关键产出</p>
+              </div>
+            </div>
+
+            <!-- Filter Tabs (All / Pending / Completed) -->
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl text-xs">
+              <button type="button" data-todo-filter="all" class="todo-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white dark:bg-slate-700 text-slate-800 dark:text-white shadow-2xs transition">全部</button>
+              <button type="button" data-todo-filter="active" class="todo-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">未完成</button>
+              <button type="button" data-todo-filter="completed" class="todo-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">已完成</button>
+            </div>
+          </div>
+
+          <!-- Add To-Do Input Bar -->
+          <form id="addTodoForm" class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <input id="todoTextInput" type="text" placeholder="输入待办事项，按回车快速添加..." required class="w-full pl-3.5 pr-3 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100" />
+            </div>
+            <select id="todoPrioritySelect" aria-label="选择待办优先级" class="px-2.5 py-2.5 rounded-xl text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-700 dark:text-slate-200">
+              <option value="high">🔴 高优</option>
+              <option value="medium" selected>🟡 中优</option>
+              <option value="low">🔵 低优</option>
+            </select>
+            <button type="submit" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shrink-0 transition">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </form>
+
+          <!-- To-Do Items List -->
+          <div id="todoListContainer" class="flex flex-col gap-2 max-h-[430px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 4: TODAY'S SCHEDULE TIMELINE
+             Spans 3 columns on XL
+        =========================================== -->
+        <section id="moduleSchedule" data-section="overview" class="bento-card xl:col-span-3 p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <i class="fa-solid fa-timeline text-base"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base text-slate-800 dark:text-white">今日日程时间轴</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500">按时间流排序 · 自动高亮当前时段</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Schedule Form -->
+          <form id="addScheduleForm" class="flex flex-col gap-2 p-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="text-[11px] text-slate-400">起</span>
+                <input id="scheduleStartInput" type="time" value="14:00" required class="w-full text-xs font-mono bg-transparent focus:outline-none text-slate-700 dark:text-slate-200" />
+              </div>
+              <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="text-[11px] text-slate-400">止</span>
+                <input id="scheduleEndInput" type="time" value="15:30" required class="w-full text-xs font-mono bg-transparent focus:outline-none text-slate-700 dark:text-slate-200" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="scheduleTitleInput" type="text" placeholder="日程内容（如：刷算法题 / 团队周会）" required class="flex-1 px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100" />
+              <button type="submit" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shrink-0 transition">
+                添加
+              </button>
+            </div>
+          </form>
+
+          <!-- Vertical Timeline List -->
+          <div id="scheduleTimelineContainer" class="relative pl-4 border-l-2 border-slate-200 dark:border-slate-700/80 flex flex-col gap-3.5 max-h-[390px] overflow-y-auto pr-1 ml-2">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 5: STICKY MEMO (Inspiration Notes)
+             Spans 4 columns on XL
+        =========================================== -->
+        <section id="moduleMemos" data-section="overview" class="bento-card xl:col-span-4 p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <i class="fa-solid fa-note-sticky text-base"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base text-slate-800 dark:text-white">灵感备忘录 · Sticky Memo</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500">点击便签文字可直接编辑并实时保存</p>
+              </div>
+            </div>
+
+            <!-- Quick Color Picker to Add Sticky Note -->
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-400 mr-1 hidden sm:inline">新建便签:</span>
+              <button type="button" data-add-memo="yellow" title="新建黄色便签" class="w-6 h-6 rounded-full bg-[#FEF08A] border-2 border-amber-300 hover:scale-110 transition shadow-2xs"></button>
+              <button type="button" data-add-memo="green" title="新建绿色便签" class="w-6 h-6 rounded-full bg-[#BBF7D0] border-2 border-emerald-300 hover:scale-110 transition shadow-2xs"></button>
+              <button type="button" data-add-memo="blue" title="新建蓝色便签" class="w-6 h-6 rounded-full bg-[#BAE6FD] border-2 border-sky-300 hover:scale-110 transition shadow-2xs"></button>
+              <button type="button" data-add-memo="pink" title="新建粉色便签" class="w-6 h-6 rounded-full bg-[#FBCFE8] border-2 border-pink-300 hover:scale-110 transition shadow-2xs"></button>
+            </div>
+          </div>
+
+          <!-- Sticky Notes Grid -->
+          <div id="memoGridContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 6: QUOTE & COPYWRITING COLLECTOR
+             Spans 4 columns on XL (or full 12 in 'quotes' view)
+        =========================================== -->
+        <section id="moduleQuotes" data-section="overview quotes" class="bento-card xl:col-span-4 p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/70 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                <i class="fa-solid fa-quote-left text-base"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base text-slate-800 dark:text-white">文案收集库 · Copywriting</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500">金句摘抄、脚本灵感与标签检索</p>
+              </div>
+            </div>
+            <button id="toggleQuoteFormBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/70 dark:hover:bg-purple-900/60 text-purple-600 dark:text-purple-300 transition flex items-center gap-1">
+              <i class="fa-solid fa-plus"></i> 录入文案
+            </button>
+          </div>
+
+          <!-- Collapsible Add Quote Form -->
+          <form id="addQuoteForm" class="hidden flex-col gap-2.5 p-3.5 rounded-2xl bg-purple-50/50 dark:bg-slate-800/60 border border-purple-100 dark:border-slate-700">
+            <textarea id="quoteContentInput" rows="2" placeholder="输入触动你的金句、文案或脚本段落..." required class="w-full p-2.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-purple-500 text-slate-800 dark:text-slate-100 resize-none"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="quoteAuthorInput" type="text" placeholder="来源 / 作者（如：村上春树）" class="px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-purple-500 text-slate-800 dark:text-slate-100" />
+              <input id="quoteTagsInput" type="text" placeholder="标签（空格或逗号分隔，如 #金句 #视频脚本）" class="px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-purple-500 text-slate-800 dark:text-slate-100" />
+            </div>
+            <div class="flex justify-end gap-2">
+              <button id="cancelQuoteFormBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition">收起</button>
+              <button type="submit" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white transition">保存文案</button>
+            </div>
+          </form>
+
+          <!-- Search & Tag Filter Bar -->
+          <div class="flex flex-col gap-2">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+              <input id="quoteSearchInput" type="text" placeholder="搜索文案关键词、作者或标签..." class="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-purple-500 text-slate-800 dark:text-slate-100" />
+            </div>
+            <!-- Dynamic Tag Pills -->
+            <div id="quoteTagFilterContainer" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Quotes List Container -->
+          <div id="quotesListContainer" class="flex flex-col gap-2.5 max-h-[320px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 7: QUICK FINANCE (Expense & Budget)
+             Spans 4 columns on XL (or full 12 in 'finance' view)
+        =========================================== -->
+        <section id="moduleFinance" data-section="overview finance" class="bento-card xl:col-span-4 p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                <i class="fa-solid fa-coins text-base"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base text-slate-800 dark:text-white">极速记账 · Quick Finance</h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500">收支流水与月度预算实时监控</p>
+              </div>
+            </div>
+            <button id="editBudgetBtn" type="button" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-sliders"></i> 设预算
+            </button>
+          </div>
+
+          <!-- Inline Custom Monthly Budget Editor (Hidden by default) -->
+          <div id="budgetEditorBox" class="hidden items-center justify-between gap-2 p-2.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60">
+            <span class="text-xs font-medium text-slate-700 dark:text-slate-200">本月预算上限 (¥):</span>
+            <div class="flex items-center gap-1.5">
+              <input id="monthlyBudgetInput" type="number" min="100" step="100" class="w-28 px-2.5 py-1 rounded-lg text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white" />
+              <button id="saveBudgetBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">保存</button>
+            </div>
+          </div>
+
+          <!-- Metrics Summary Row & Budget Bar -->
+          <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 flex flex-col gap-3">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-100 dark:border-slate-700/60">
+                <div class="text-[11px] text-slate-400">今日支出</div>
+                <div id="financeTodayExpense" class="font-mono font-bold text-sm text-rose-600 dark:text-rose-400 mt-0.5">¥0.00</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-100 dark:border-slate-700/60">
+                <div class="text-[11px] text-slate-400">本月总支出</div>
+                <div id="financeMonthExpense" class="font-mono font-bold text-sm text-slate-800 dark:text-white mt-0.5">¥0.00</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-100 dark:border-slate-700/60">
+                <div class="text-[11px] text-slate-400">本月总收入</div>
+                <div id="financeMonthIncome" class="font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">¥0.00</div>
+              </div>
+            </div>
+
+            <!-- Budget Remaining Progress -->
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-slate-500 dark:text-slate-400">月度预算剩余进度</span>
+                <span id="financeBudgetText" class="font-mono font-semibold text-slate-700 dark:text-slate-200">剩余 ¥0 / ¥5000</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div id="financeBudgetBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 75%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Add Transaction Form -->
+          <form id="addFinanceForm" class="flex flex-col gap-2">
+            <div class="grid grid-cols-12 gap-2">
+              <select id="financeTypeSelect" aria-label="收支类型" class="col-span-3 px-2 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none">
+                <option value="expense">支出 -</option>
+                <option value="income">收入 +</option>
+              </select>
+              <select id="financeCategorySelect" aria-label="账单分类" class="col-span-4 px-2 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none">
+                <option value="餐饮">🍜 餐饮</option>
+                <option value="学习">📚 学习</option>
+                <option value="娱乐">🎮 娱乐</option>
+                <option value="日常">🛍️ 日常</option>
+              </select>
+              <input id="financeAmountInput" type="number" step="0.01" min="0.01" placeholder="金额 ¥" required class="col-span-5 px-3 py-2 rounded-xl text-xs font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100" />
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="financeNoteInput" type="text" placeholder="备注说明（如：手冲咖啡、购买算法书）..." required class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100" />
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shrink-0 transition">
+                记一笔
+              </button>
+            </div>
+          </form>
+
+          <!-- Recent 5 Transactions Header & List -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <span id="financeListTitle">最近 5 笔流水明细</span>
+              <span id="financeTotalRecords" class="font-mono">共 0 笔</span>
+            </div>
+            <div id="financeListContainer" class="flex flex-col gap-2 max-h-[210px] overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             MODULE 8: DATA MANAGEMENT PANEL (Visible in 'data' view)
+        =========================================== -->
+        <section id="moduleDataManage" data-section="data" class="bento-card xl:col-span-12 p-6 hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-slate-800 dark:text-white">数据中心与备份恢复 · Data Management</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">所有工作站数据实时保存在浏览器本地 `localStorage` 中，支持随时导出 JSON 备份或跨设备迁移</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Export Card -->
+            <div class="p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60 flex flex-col justify-between gap-4">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                  <i class="fa-solid fa-file-arrow-down"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800 dark:text-white">导出全量数据 (JSON)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">将当前的喝水进度、打卡习惯、待办事项、日程、便签、文案收集库及账单流水打包下载为标准 JSON 文件。</p>
+              </div>
+              <button id="dataPageExportBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download"></i> 立即导出 JSON 备份
+              </button>
+            </div>
+
+            <!-- Import Card -->
+            <div class="p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60 flex flex-col justify-between gap-4">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+                  <i class="fa-solid fa-file-arrow-up"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800 dark:text-white">导入备份数据 (JSON)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">从本地选择之前导出的 LifeOS JSON 备份文件，立即恢复所有模块状态与历史记录。</p>
+              </div>
+              <button id="dataPageImportBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-upload"></i> 选择 JSON 文件导入
+              </button>
+            </div>
+
+            <!-- Reset Demo Data Card -->
+            <div class="p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60 flex flex-col justify-between gap-4">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+                  <i class="fa-solid fa-rotate"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-800 dark:text-white">重置为默认示例数据</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">清空当前自定义修改，一键恢复初始内置的真实生活演示数据（包含默认习惯、日程、金句与账单）。</p>
+              </div>
+              <button id="resetDemoDataBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> 恢复初始演示数据
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Data Overview Stats -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">当前本地存储快照预览</h4>
+            <pre id="rawJsonPreview" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 max-h-60 overflow-y-auto p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800"></pre>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'LIFEOS_TANGYUAN_KING_V1';
+
+      // Helper for current date string YYYY-MM-DD
+      function getTodayStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      // Generate realistic seed data for first load
+      function getDefaultSeedState() {
+        const today = getTodayStr();
+        return {
+          theme: 'light',
+          sidebarCollapsed: false,
+          waterCups: 5, // 5 * 250ml = 1250ml
+          habits: [
+            {
+              id: 'h-1',
+              name: 'LeetCode 算法刷题',
+              unit: '道',
+              todayDone: true,
+              todayCount: 3,
+              streak: 14,
+              history7: [true, true, true, false, true, true, true]
+            },
+            {
+              id: 'h-2',
+              name: '钢笔字帖临摹练字',
+              unit: '页',
+              todayDone: true,
+              todayCount: 2,
+              streak: 9,
+              history7: [true, false, true, true, true, true, true]
+            },
+            {
+              id: 'h-3',
+              name: '06:45 早起晨间唤醒',
+              unit: '次',
+              todayDone: true,
+              todayCount: 1,
+              streak: 21,
+              history7: [true, true, true, true, true, true, true]
+            },
+            {
+              id: 'h-4',
+              name: '深度阅读非虚构书籍',
+              unit: '章',
+              todayDone: false,
+              todayCount: 0,
+              streak: 6,
+              history7: [false, true, true, true, true, true, false]
+            }
+          ],
+          todos: [
+            { id: 't-1', text: '重构个人作品集 Bento Grid 响应式组件与深色模式适配', priority: 'high', completed: false },
+            { id: 't-2', text: '整理本周技术周刊素材与 AI 辅助编程实践笔记', priority: 'high', completed: false },
+            { id: 't-3', text: '预约牙科洗牙与年度体检套餐确认', priority: 'medium', completed: false },
+            { id: 't-4', text: '去超市采购燕麦奶、蓝莓、鸡胸肉与挂耳咖啡', priority: 'low', completed: true },
+            { id: 't-5', text: '完成 2 道二叉树动态规划中等难度算法题并写题解', priority: 'high', completed: true }
+          ],
+          todoFilter: 'all',
+          schedules: [
+            { id: 's-1', start: '07:30', end: '08:30', title: '晨间热身咖啡 & 浏览今日重点清单' },
+            { id: 's-2', start: '09:00', end: '10:30', title: '刷算法题 · 动态规划与图论专题突破' },
+            { id: 's-3', start: '10:45', end: '12:15', title: '核心前端架构设计与高保真 UI 走查' },
+            { id: 's-4', start: '14:00', end: '16:30', title: '专注深度编码（关闭社交软件通知）' },
+            { id: 's-5', start: '19:30', end: '21:00', title: '晚间硬笔练字 2 页 & 阅读《纳瓦尔宝典》' },
+            { id: 's-6', start: '21:30', end: '23:30', title: '复盘今日账单与明日日程规划' }
+          ],
+          memos: [
+            {
+              id: 'm-1',
+              color: 'yellow',
+              content: '🍡 汤圆大王的专属备忘：\n今日要稳扎稳打推进核心目标，保持专注节奏，每完成一项就给自己点个赞！',
+              updatedAt: '今天 09:20'
+            },
+            {
+              id: 'm-2',
+              color: 'green',
+              content: '🌱 周末买书清单：\n1. 《设计心理学》唐·诺曼\n2. 《代码整洁之道》\n3. 《掌控习惯》詹姆斯·克利尔',
+              updatedAt: '今天 10:15'
+            },
+            {
+              id: 'm-3',
+              color: 'blue',
+              content: '⚡ 常用快捷键备忘：\nCmd + Shift + P 调出命令面板\n每日坚持 2 个番茄钟做高优任务。',
+              updatedAt: '昨天 21:40'
+            },
+            {
+              id: 'm-4',
+              color: 'pink',
+              content: '🎁 下周妈妈生日礼物候选：\n真丝丝巾礼盒 / 颈椎脉冲按摩仪 / 提前预订靠窗景观餐厅',
+              updatedAt: '昨天 18:05'
+            }
+          ],
+          quotes: [
+            {
+              id: 'q-1',
+              content: '流水不争先，争的是滔滔不绝。真正的长期主义，是在微小的日常习惯里日拱一卒。',
+              author: '《道德经》化用 · 个人随笔',
+              tags: ['#金句', '#长期主义', '#摘抄']
+            },
+            {
+              id: 'q-2',
+              content: '我们高估了自己一天能做的事，却严重低估了自己一年持续深耕所能带来的复利奇迹。',
+              author: '比尔·盖茨',
+              tags: ['#金句', '#视频脚本', '#效率']
+            },
+            {
+              id: 'q-3',
+              content: '好的设计是尽可能少的设计（Less, but better）。克制冗余装饰，让真实内容自然呼吸。',
+              author: '迪特·拉姆斯 (Dieter Rams)',
+              tags: ['#设计美学', '#摘抄']
+            },
+            {
+              id: 'q-4',
+              content: '开场黄金 3 秒钩子：为什么你收藏了 100 个效率工具，生活却依然一团乱麻？今天这套单页系统帮你彻底做减法。',
+              author: '自媒体脚本库',
+              tags: ['#视频脚本', '#爆款开头']
+            }
+          ],
+          quoteActiveTag: 'ALL',
+          quoteSearchQuery: '',
+          finance: {
+            monthlyBudget: 4500,
+            transactions: [
+              { id: 'f-1', type: 'expense', category: '餐饮', amount: 32.5, note: '云南水洗瑰夏手冲咖啡 & 全麦贝果', date: today, time: '08:40' },
+              { id: 'f-2', type: 'expense', category: '学习', amount: 89.0, note: '购入《深入浅出 TypeScript》与精装字帖', date: today, time: '11:15' },
+              { id: 'f-3', type: 'expense', category: '餐饮', amount: 46.0, note: '轻食能量碗工作午餐（牛油果烤鸡胸）', date: today, time: '12:35' },
+              { id: 'f-4', type: 'income', category: '日常', amount: 1200.0, note: '独立设计咨询与技术专栏稿费结算', date: today, time: '14:20' },
+              { id: 'f-5', type: 'expense', category: '娱乐', amount: 38.0, note: '周末独立电影展映早鸟票', date: '2026-10-28', time: '20:10' },
+              { id: 'f-6', type: 'expense', category: '日常', amount: 685.0, note: '人体工学桌面护眼挂灯与理线器', date: '2026-10-25', time: '16:45' }
+            ]
+          }
+        };
+      }
+
+      // Safe localStorage read/write
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const seed = getDefaultSeedState();
+            saveState(seed);
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          return Object.assign(getDefaultSeedState(), parsed);
+        } catch (err) {
+          return getDefaultSeedState();
+        }
+      }
+
+      function saveState(nextState) {
+        try {
+          const serialized = JSON.stringify(nextState);
+          localStorage.setItem(STORAGE_KEY, serialized);
+          updateStorageBadge(serialized);
+        } catch (err) {
+          // Ignore quota or sandbox security errors safely
+        }
+      }
+
+      function updateStorageBadge(serializedStr) {
+        const badge = document.getElementById('storageSizeBadge');
+        const rawPreview = document.getElementById('rawJsonPreview');
+        if (badge && serializedStr) {
+          const kb = (new Blob([serializedStr]).size / 1024).toFixed(1);
+          badge.textContent = `${kb} KB`;
+        }
+        if (rawPreview && state) {
+          rawPreview.textContent = JSON.stringify(state, null, 2);
+        }
+      }
+
+      let state = loadState();
+      let currentNavView = 'overview'; // 'overview' | 'quotes' | 'finance' | 'data'
+
+      // Toast Notification Utility
+      function showToast(message, iconClass = 'fa-solid fa-circle-check text-emerald-500') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 text-xs font-medium shadow-xl border border-slate-700/50 dark:border-slate-200 transition-all duration-300 translate-y-2 opacity-0';
+        toast.innerHTML = `<i class="${iconClass} text-sm"></i><span>${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 2400);
+      }
+
+      // Custom Confirm Modal Utility
+      let confirmCallback = null;
+      function openConfirmModal(title, desc, onConfirm) {
+        const modal = document.getElementById('confirmModal');
+        document.getElementById('confirmModalTitle').textContent = title;
+        document.getElementById('confirmModalDesc').textContent = desc;
+        confirmCallback = onConfirm;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirmModal() {
+        const modal = document.getElementById('confirmModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        closeConfirmModal();
+      });
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ==========================================
+      // THEME & SIDEBAR COLLAPSE
+      // ==========================================
+      function applyTheme() {
+        const htmlEl = document.documentElement;
+        const iconEl = document.getElementById('themeToggleIcon');
+        if (state.theme === 'dark') {
+          htmlEl.classList.add('dark');
+          htmlEl.classList.remove('light');
+          if (iconEl) iconEl.className = 'fa-solid fa-sun text-sm';
+        } else {
+          htmlEl.classList.remove('dark');
+          htmlEl.classList.add('light');
+          if (iconEl) iconEl.className = 'fa-solid fa-moon text-sm';
+        }
+      }
+
+      function applySidebarState() {
+        const sidebar = document.getElementById('sidebar');
+        const icon = document.getElementById('sidebarCollapseIcon');
+        const texts = document.querySelectorAll('.sidebar-text');
+        if (state.sidebarCollapsed) {
+          sidebar.classList.remove('md:w-64');
+          sidebar.classList.add('md:w-20');
+          if (icon) icon.className = 'fa-solid fa-angles-right text-xs';
+          texts.forEach(el => el.classList.add('md:hidden'));
+        } else {
+          sidebar.classList.remove('md:w-20');
+          sidebar.classList.add('md:w-64');
+          if (icon) icon.className = 'fa-solid fa-angles-left text-xs';
+          texts.forEach(el => el.classList.remove('md:hidden'));
+        }
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState(state);
+        applyTheme();
+        showToast(state.theme === 'dark' ? '已切换至深色模式 🌙' : '已切换至奶油浅色模式 ☀️');
+      });
+
+      document.getElementById('sidebarCollapseBtn').addEventListener('click', () => {
+        state.sidebarCollapsed = !state.sidebarCollapsed;
+        saveState(state);
+        applySidebarState();
+      });
+
+      // Navigation View Switching
+      function switchNavView(view) {
+        currentNavView = view;
+        const viewLabels = {
+          overview: '总览看板',
+          quotes: '文案金句库',
+          finance: '账单明细',
+          data: '数据管理'
+        };
+        document.getElementById('currentViewBadge').textContent = viewLabels[view] || '总览看板';
+
+        // Highlight active nav button
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          const isMatch = btn.getAttribute('data-nav') === view;
+          if (isMatch) {
+            btn.className = 'nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all shrink-0 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400';
+          } else {
+            btn.className = 'nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all shrink-0';
+          }
+        });
+
+        // Show/hide and resize cards appropriately
+        const moduleHabits = document.getElementById('moduleHabits');
+        const moduleTodos = document.getElementById('moduleTodos');
+        const moduleSchedule = document.getElementById('moduleSchedule');
+        const moduleMemos = document.getElementById('moduleMemos');
+        const moduleQuotes = document.getElementById('moduleQuotes');
+        const moduleFinance = document.getElementById('moduleFinance');
+        const moduleDataManage = document.getElementById('moduleDataManage');
+
+        // Reset visibility
+        [moduleHabits, moduleTodos, moduleSchedule, moduleMemos, moduleQuotes, moduleFinance, moduleDataManage].forEach(el => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+
+        if (view === 'overview') {
+          [moduleHabits, moduleTodos, moduleSchedule, moduleMemos, moduleQuotes, moduleFinance].forEach(el => {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          });
+          moduleQuotes.classList.remove('xl:col-span-12');
+          moduleQuotes.classList.add('xl:col-span-4');
+          moduleFinance.classList.remove('xl:col-span-12');
+          moduleFinance.classList.add('xl:col-span-4');
+          document.getElementById('quotesListContainer').classList.add('max-h-[320px]');
+          document.getElementById('financeListContainer').classList.add('max-h-[210px]');
+          document.getElementById('financeListTitle').textContent = '最近 5 笔流水明细';
+        } else if (view === 'quotes') {
+          moduleQuotes.classList.remove('hidden', 'xl:col-span-4');
+          moduleQuotes.classList.add('flex', 'xl:col-span-12');
+          document.getElementById('quotesListContainer').classList.remove('max-h-[320px]');
+          document.getElementById('addQuoteForm').classList.remove('hidden');
+          document.getElementById('addQuoteForm').classList.add('flex');
+        } else if (view === 'finance') {
+          moduleFinance.classList.remove('hidden', 'xl:col-span-4');
+          moduleFinance.classList.add('flex', 'xl:col-span-12');
+          document.getElementById('financeListContainer').classList.remove('max-h-[210px]');
+          document.getElementById('financeListTitle').textContent = '全部收支流水明细';
+        } else if (view === 'data') {
+          moduleDataManage.classList.remove('hidden');
+          moduleDataManage.classList.add('flex');
+          updateStorageBadge(JSON.stringify(state));
+        }
+
+        renderFinance();
+        renderQuotes();
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchNavView(btn.getAttribute('data-nav'));
+        });
+      });
+
+      // ==========================================
+      // 1. TOP STATUS BAR: CLOCK, GREETING, DAILY COMPLETION & POMODORO
+      // ==========================================
+      function updateClockAndGreeting() {
+        const now = new Date();
+        const hours = now.getHours();
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const secs = String(now.getSeconds()).padStart(2, '0');
+        const hrsStr = String(hours).padStart(2, '0');
+
+        let greeting = '夜深了，汤圆大王注意休息 🌙';
+        if (hours >= 5 && hours < 11) greeting = '早上好，汤圆大王 🍡 开启元气满满的一天 ☀️';
+        else if (hours >= 11 && hours < 14) greeting = '中午好，汤圆大王 🍡 记得好好吃饭补充能量 🍱';
+        else if (hours >= 14 && hours < 18) greeting = '下午好，汤圆大王 🍡 保持专注心流状态 ⚡';
+        else if (hours >= 18 && hours < 23) greeting = '晚上好，汤圆大王 🍡 享受属于你的静谧时光 ✨';
+
+        document.getElementById('greetingText').textContent = greeting;
+        document.getElementById('realtimeClock').textContent = `${hrsStr}:${mins}:${secs}`;
+
+        const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${weekdays[now.getDay()]}`;
+        document.getElementById('realtimeDate').textContent = dateStr;
+      }
+
+      // Compute Overall Daily Completion Rate (Water goal + Habits + To-Dos)
+      function updateDailyCompletion() {
+        const totalHabits = state.habits.length;
+        const doneHabits = state.habits.filter(h => h.todayDone).length;
+        const totalTodos = state.todos.length;
+        const doneTodos = state.todos.filter(t => t.completed).length;
+        const waterGoalDone = state.waterCups >= 8 ? 1 : 0;
+
+        const totalTasks = totalHabits + totalTodos + 1; // +1 for water target
+        const completedTasks = doneHabits + doneTodos + waterGoalDone;
+        const pct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+        document.getElementById('dailyCompletionPercent').textContent = `${pct}%`;
+        document.getElementById('dailyCompletionBar').style.width = `${pct}%`;
+        document.getElementById('dailyCompletionDetail').textContent = `${completedTasks}/${totalTasks} 项`;
+      }
+
+      // Pomodoro Timer (25 mins = 1500 seconds)
+      let pomoSecondsLeft = 25 * 60;
+      let pomoInterval = null;
+      let pomoRunning = false;
+
+      function renderPomodoro() {
+        const m = String(Math.floor(pomoSecondsLeft / 60)).padStart(2, '0');
+        const s = String(pomoSecondsLeft % 60).padStart(2, '0');
+        document.getElementById('pomoTimeDisplay').textContent = `${m}:${s}`;
+        const icon = document.getElementById('pomoToggleIcon');
+        const dot = document.getElementById('pomoStatusDot');
+        if (pomoRunning) {
+          icon.className = 'fa-solid fa-pause';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-ping';
+        } else {
+          icon.className = 'fa-solid fa-play';
+          dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        }
+      }
+
+      document.getElementById('pomoToggleBtn').addEventListener('click', () => {
+        if (pomoRunning) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          pomoRunning = false;
+          showToast('番茄钟已暂停 ⏸️');
+        } else {
+          pomoRunning = true;
+          showToast('开始 25 分钟专注番茄钟 🍅');
+          pomoInterval = setInterval(() => {
+            if (pomoSecondsLeft > 0) {
+              pomoSecondsLeft--;
+              renderPomodoro();
+            } else {
+              clearInterval(pomoInterval);
+              pomoInterval = null;
+              pomoRunning = false;
+              pomoSecondsLeft = 25 * 60;
+              renderPomodoro();
+              showToast('🎉 恭喜完成一个完整番茄钟！起来活动喝杯水吧！');
+            }
+          }, 1000);
+        }
+        renderPomodoro();
+      });
+
+      document.getElementById('pomoResetBtn').addEventListener('click', () => {
+        if (pomoInterval) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+        }
+        pomoRunning = false;
+        pomoSecondsLeft = 25 * 60;
+        renderPomodoro();
+        showToast('番茄钟已重置为 25:00');
+      });
+
+      // ==========================================
+      // 2. HABIT TRACKER (Water 8 Cups + Custom Habits)
+      // ==========================================
+      function renderWaterTracker() {
+        const container = document.getElementById('waterCupsContainer');
+        const ml = state.waterCups * 250;
+        const pct = Math.min(100, (state.waterCups / 8) * 100);
+
+        document.getElementById('waterCurrentMl').textContent = ml;
+        document.getElementById('waterProgressBar').style.width = `${pct}%`;
+
+        container.innerHTML = '';
+        for (let i = 1; i <= 8; i++) {
+          const isFilled = i <= state.waterCups;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `water-cup flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border text-center cursor-pointer transition ${
+            isFilled
+              ? 'bg-sky-500 border-sky-400 text-white shadow-sm shadow-sky-500/25'
+              : 'bg-white/80 dark:bg-slate-800/70 border-sky-200/70 dark:border-slate-700 text-slate-400 hover:border-sky-300'
+          }`;
+          btn.innerHTML = `
+            <i class="fa-solid fa-droplet text-sm ${isFilled ? 'text-white' : 'text-sky-300 dark:text-slate-600'}"></i>
+            <span class="text-[10px] font-mono mt-1 font-semibold">${i * 250}</span>
+          `;
+          btn.addEventListener('click', () => {
+            // Clicking the exact current level toggles it off by 1, otherwise sets to i
+            if (state.waterCups === i) {
+              state.waterCups = i - 1;
+            } else {
+              state.waterCups = i;
+            }
+            saveState(state);
+            renderWaterTracker();
+            updateDailyCompletion();
+            if (state.waterCups === 8) {
+              showToast('💧 今日 2000ml 饮水目标达成！', 'fa-solid fa-glass-water text-sky-400');
+            }
+          });
+          container.appendChild(btn);
+        }
+      }
+
+      function renderHabits() {
+        const container = document.getElementById('habitsListContainer');
+        const doneCount = state.habits.filter(h => h.todayDone).length;
+        document.getElementById('habitsDoneSummary').textContent = `${doneCount}/${state.habits.length} 已完成`;
+
+        if (state.habits.length === 0) {
+          container.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">暂无打卡习惯，在上方添加一个微习惯吧！</div>`;
+          return;
+        }
+
+        const dayLabels = ['一', '二', '三', '四', '五', '六', '今'];
+        container.innerHTML = '';
+
+        state.habits.forEach(habit => {
+          const item = document.createElement('div');
+          item.className = `p-3.5 rounded-2xl border transition ${
+            habit.todayDone
+              ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200/80 dark:border-emerald-900/50'
+              : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-700/60'
+          }`;
+
+          // 7-day mini dots
+          const history7 = Array.isArray(habit.history7) && habit.history7.length === 7
+            ? habit.history7
+            : [true, false, true, true, true, false, habit.todayDone];
+          history7[6] = habit.todayDone;
+
+          const dotsHtml = history7.map((done, idx) => `
+            <div class="flex flex-col items-center gap-0.5" title="${idx === 6 ? '今天' : '前' + (6 - idx) + '天'}: ${done ? '已打卡' : '未打卡'}">
+              <span class="w-2.5 h-2.5 rounded-full transition ${
+                done
+                  ? 'bg-emerald-500 shadow-2xs shadow-emerald-500/50'
+                  : 'bg-slate-200 dark:bg-slate-700'
+              }"></span>
+              <span class="text-[9px] font-mono text-slate-400">${dayLabels[idx]}</span>
+            </div>
+          `).join('');
+
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <!-- Left: Switch + Title -->
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button type="button" data-action="toggle-habit" class="w-6 h-6 rounded-lg flex items-center justify-center transition shrink-0 ${
+                  habit.todayDone
+                    ? 'bg-emerald-500 text-white shadow-xs'
+                    : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-transparent hover:border-emerald-400'
+                }">
+                  <i class="fa-solid fa-check text-xs"></i>
+                </button>
+                <div class="truncate">
+                  <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate ${habit.todayDone ? 'line-through opacity-75' : ''}">${escapeHtml(habit.name)}</div>
+                  <div class="text-[11px] text-slate-400 dark:text-slate-500">
+                    今日累计: <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">${habit.todayCount}</span> ${escapeHtml(habit.unit || '次')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: +1 Accumulator, Streak Badge, Delete -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-action="increment-habit" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/80 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 transition active:scale-95">
+                  +1 ${escapeHtml(habit.unit || '次')}
+                </button>
+                <div class="px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-200/60 dark:border-amber-800/50 text-amber-600 dark:text-amber-400 text-xs font-mono font-bold flex items-center gap-1" title="连续打卡天数 Streak">
+                  <span>🔥</span><span>${habit.streak}天</span>
+                </div>
+                <button type="button" data-action="delete-habit" title="删除此打卡项" class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center text-xs transition">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom: 7-day Mini Dots -->
+            <div class="mt-2.5 pt-2 border-t border-slate-200/50 dark:border-slate-700/50 flex items-center justify-between">
+              <span class="text-[10px] text-slate-400">近 7 天打卡轨迹</span>
+              <div class="flex items-center gap-2">
+                ${dotsHtml}
+              </div>
+            </div>
+          `;
+
+          // Toggle Habit Done
+          item.querySelector('[data-action="toggle-habit"]').addEventListener('click', () => {
+            habit.todayDone = !habit.todayDone;
+            if (habit.todayDone) {
+              if (habit.todayCount === 0) habit.todayCount = 1;
+              habit.streak += 1;
+              habit.history7[6] = true;
+              showToast(`打卡成功：「${habit.name}」连续 ${habit.streak} 天 🔥`);
+            } else {
+              habit.streak = Math.max(0, habit.streak - 1);
+              habit.history7[6] = false;
+            }
+            saveState(state);
+            renderHabits();
+            updateDailyCompletion();
+          });
+
+          // Increment Habit Count (+1)
+          item.querySelector('[data-action="increment-habit"]').addEventListener('click', () => {
+            habit.todayCount += 1;
+            if (!habit.todayDone) {
+              habit.todayDone = true;
+              habit.streak += 1;
+              habit.history7[6] = true;
+            }
+            saveState(state);
+            renderHabits();
+            updateDailyCompletion();
+            showToast(`${habit.name} +1 ${habit.unit || '次'}（今日共 ${habit.todayCount} ${habit.unit || '次'}）`);
+          });
+
+          // Delete Habit
+          item.querySelector('[data-action="delete-habit"]').addEventListener('click', () => {
+            state.habits = state.habits.filter(h => h.id !== habit.id);
+            saveState(state);
+            renderHabits();
+            updateDailyCompletion();
+            showToast(`已移除习惯「${habit.name}」`);
+          });
+
+          container.appendChild(item);
+        });
+      }
+
+      document.getElementById('addHabitForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('habitNameInput');
+        const unitInput = document.getElementById('habitUnitInput');
+        const name = nameInput.value.trim();
+        const unit = unitInput.value.trim() || '次';
+        if (!name) return;
+
+        state.habits.unshift({
+          id: 'h-' + Date.now(),
+          name,
+          unit,
+          todayDone: false,
+          todayCount: 0,
+          streak: 0,
+          history7: [false, false, false, false, false, false, false]
+        });
+        nameInput.value = '';
+        saveState(state);
+        renderHabits();
+        updateDailyCompletion();
+        showToast(`已添加新打卡项：「${name}」`);
+      });
+
+      // ==========================================
+      // 3. TO-DO LIST
+      // ==========================================
+      const priorityWeight = { high: 3, medium: 2, low: 1 };
+      const priorityBadgeConfig = {
+        high: { label: '高优', classes: 'bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-800/60', dot: 'bg-rose-500' },
+        medium: { label: '中优', classes: 'bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800/60', dot: 'bg-amber-500' },
+        low: { label: '低优', classes: 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800/60', dot: 'bg-sky-500' }
+      };
+
+      function renderTodos() {
+        const container = document.getElementById('todoListContainer');
+        const filter = state.todoFilter || 'all';
+
+        // Update filter buttons UI
+        document.querySelectorAll('.todo-filter-btn').forEach(btn => {
+          const f = btn.getAttribute('data-todo-filter');
+          if (f === filter) {
+            btn.className = 'todo-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white dark:bg-slate-700 text-slate-800 dark:text-white shadow-2xs transition';
+          } else {
+            btn.className = 'todo-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition';
+          }
+        });
+
+        let filtered = state.todos.slice();
+        if (filter === 'active') filtered = filtered.filter(t => !t.completed);
+        else if (filter === 'completed') filtered = filtered.filter(t => t.completed);
+
+        // Sort: incomplete first (ordered by priority high -> low), completed sunk to bottom
+        filtered.sort((a, b) => {
+          if (a.completed !== b.completed) return a.completed ? 1 : -1;
+          return (priorityWeight[b.priority] || 1) - (priorityWeight[a.priority] || 1);
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">当前筛选下暂无待办事项 ✨</div>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        filtered.forEach(todo => {
+          const pCfg = priorityBadgeConfig[todo.priority] || priorityBadgeConfig.medium;
+          const row = document.createElement('div');
+          row.className = `group flex items-center justify-between gap-2.5 p-3 rounded-xl border transition ${
+            todo.completed
+              ? 'bg-slate-50/50 dark:bg-slate-800/25 border-slate-100 dark:border-slate-800/60 opacity-60'
+              : 'bg-white dark:bg-slate-800/60 border-slate-200/70 dark:border-slate-700/70 hover:border-indigo-300 dark:hover:border-slate-600'
+          }`;
+
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <button type="button" data-action="toggle-todo" class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition ${
+                todo.completed
+                  ? 'bg-emerald-500 text-white'
+                  : 'border-2 border-slate-300 dark:border-slate-600 hover:border-emerald-500'
+              }">
+                ${todo.completed ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+              </button>
+              <span class="text-xs sm:text-sm text-slate-800 dark:text-slate-100 break-words ${todo.completed ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${escapeHtml(todo.text)}</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${pCfg.classes}">
+                <span class="w-1.5 h-1.5 rounded-full ${pCfg.dot}"></span>
+                ${pCfg.label}
+              </span>
+              <button type="button" data-action="delete-todo" title="删除待办" class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          `;
+
+          row.querySelector('[data-action="toggle-todo"]').addEventListener('click', () => {
+            todo.completed = !todo.completed;
+            saveState(state);
+            renderTodos();
+            updateDailyCompletion();
+          });
+
+          row.querySelector('[data-action="delete-todo"]').addEventListener('click', () => {
+            state.todos = state.todos.filter(t => t.id !== todo.id);
+            saveState(state);
+            renderTodos();
+            updateDailyCompletion();
+            showToast('已删除待办事项');
+          });
+
+          container.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('.todo-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.todoFilter = btn.getAttribute('data-todo-filter');
+          saveState(state);
+          renderTodos();
+        });
+      });
+
+      document.getElementById('addTodoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('todoTextInput');
+        const priority = document.getElementById('todoPrioritySelect').value;
+        const text = input.value.trim();
+        if (!text) return;
+
+        state.todos.unshift({
+          id: 't-' + Date.now(),
+          text,
+          priority,
+          completed: false
+        });
+        input.value = '';
+        saveState(state);
+        renderTodos();
+        updateDailyCompletion();
+        showToast('已添加待办事项 ✅');
+      });
+
+      // ==========================================
+      // 4. TODAY'S SCHEDULE TIMELINE
+      // ==========================================
+      function timeToMinutes(tStr) {
+        const parts = String(tStr || '00:00').split(':');
+        return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+      }
+
+      function renderSchedules() {
+        const container = document.getElementById('scheduleTimelineContainer');
+        const now = new Date();
+        const currentMins = now.getHours() * 60 + now.getMinutes();
+
+        // Sort chronologically by start time
+        const sorted = state.schedules.slice().sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+
+        if (sorted.length === 0) {
+          container.innerHTML = `<div class="py-6 text-xs text-slate-400">今日暂无日程安排，添加时间段开启有序一天吧！</div>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        sorted.forEach(item => {
+          const startMins = timeToMinutes(item.start);
+          const endMins = timeToMinutes(item.end);
+          const isCurrent = currentMins >= startMins && currentMins <= endMins;
+          const isPast = currentMins > endMins;
+
+          const node = document.createElement('div');
+          node.className = 'relative group';
+
+          node.innerHTML = `
+            <!-- Timeline Dot -->
+            <span class="absolute -left-[23px] top-3 w-3 h-3 rounded-full border-2 transition ${
+              isCurrent
+                ? 'bg-indigo-600 border-white dark:border-slate-900 schedule-active-dot'
+                : isPast
+                ? 'bg-slate-300 dark:bg-slate-600 border-white dark:border-slate-900'
+                : 'bg-white dark:bg-slate-800 border-indigo-400'
+            }"></span>
+
+            <div class="p-3 rounded-2xl border transition ${
+              isCurrent
+                ? 'bg-indigo-50/90 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-700 shadow-xs'
+                : isPast
+                ? 'bg-slate-50/60 dark:bg-slate-800/30 border-slate-200/60 dark:border-slate-800 opacity-70'
+                : 'bg-white dark:bg-slate-800/60 border-slate-200/70 dark:border-slate-700/70'
+            }">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-xs font-bold ${isCurrent ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-400'}">
+                    ${escapeHtml(item.start)} - ${escapeHtml(item.end)}
+                  </span>
+                  ${isCurrent ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-indigo-600 text-white">进行中</span>' : ''}
+                </div>
+                <button type="button" data-action="delete-schedule" title="删除日程" class="w-5 h-5 rounded-md text-slate-400 hover:text-rose-500 flex items-center justify-center text-xs transition">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <div class="text-xs font-medium text-slate-800 dark:text-slate-100 leading-snug">${escapeHtml(item.title)}</div>
+            </div>
+          `;
+
+          node.querySelector('[data-action="delete-schedule"]').addEventListener('click', () => {
+            state.schedules = state.schedules.filter(s => s.id !== item.id);
+            saveState(state);
+            renderSchedules();
+            showToast('已删除日程时间段');
+          });
+
+          container.appendChild(node);
+        });
+      }
+
+      document.getElementById('addScheduleForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const start = document.getElementById('scheduleStartInput').value;
+        const end = document.getElementById('scheduleEndInput').value;
+        const titleInput = document.getElementById('scheduleTitleInput');
+        const title = titleInput.value.trim();
+        if (!start || !end || !title) return;
+
+        state.schedules.push({
+          id: 's-' + Date.now(),
+          start,
+          end,
+          title
+        });
+        titleInput.value = '';
+        saveState(state);
+        renderSchedules();
+        showToast(`已添加日程：${start} - ${end}`);
+      });
+
+      // ==========================================
+      // 5. STICKY MEMO (4 Pastel Colors + Inline Editable)
+      // ==========================================
+      const memoThemeMap = {
+        yellow: 'memo-yellow',
+        green: 'memo-green',
+        blue: 'memo-blue',
+        pink: 'memo-pink'
+      };
+
+      function renderMemos() {
+        const container = document.getElementById('memoGridContainer');
+        if (state.memos.length === 0) {
+          container.innerHTML = `<div class="col-span-2 text-center py-8 text-xs text-slate-400">点击右上角彩色圆点新建一张灵感便签吧 ✨</div>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        state.memos.forEach(memo => {
+          const themeClass = memoThemeMap[memo.color] || 'memo-yellow';
+          const card = document.createElement('div');
+          card.className = `${themeClass} p-3.5 rounded-2xl border flex flex-col justify-between gap-2.5 shadow-2xs transition hover:-translate-y-0.5`;
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <button type="button" data-color="yellow" title="切换黄色" class="w-3.5 h-3.5 rounded-full bg-amber-300 border border-amber-500/40"></button>
+                <button type="button" data-color="green" title="切换绿色" class="w-3.5 h-3.5 rounded-full bg-emerald-300 border border-emerald-500/40"></button>
+                <button type="button" data-color="blue" title="切换蓝色" class="w-3.5 h-3.5 rounded-full bg-sky-300 border border-sky-500/40"></button>
+                <button type="button" data-color="pink" title="切换粉色" class="w-3.5 h-3.5 rounded-full bg-pink-300 border border-pink-500/40"></button>
+              </div>
+              <button type="button" data-action="delete-memo" title="删除便签" class="w-5 h-5 rounded-md opacity-60 hover:opacity-100 flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <textarea rows="4" aria-label="灵感便签内容" class="memo-textarea w-full bg-transparent text-xs leading-relaxed font-medium focus:outline-none resize-none placeholder:opacity-50" placeholder="输入灵感备忘内容...">${escapeHtml(memo.content)}</textarea>
+
+            <div class="flex items-center justify-between text-[10px] opacity-70 font-mono">
+              <span>点击直接编辑</span>
+              <span class="memo-time">${escapeHtml(memo.updatedAt || '刚刚')}</span>
+            </div>
+          `;
+
+          // Live edit content
+          const textarea = card.querySelector('.memo-textarea');
+          const timeSpan = card.querySelector('.memo-time');
+          textarea.addEventListener('input', () => {
+            memo.content = textarea.value;
+            const now = new Date();
+            memo.updatedAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} 已保存`;
+            timeSpan.textContent = memo.updatedAt;
+            saveState(state);
+          });
+
+          // Change sticky note color
+          card.querySelectorAll('[data-color]').forEach(cBtn => {
+            cBtn.addEventListener('click', () => {
+              memo.color = cBtn.getAttribute('data-color');
+              saveState(state);
+              renderMemos();
+            });
+          });
+
+          // Delete sticky note
+          card.querySelector('[data-action="delete-memo"]').addEventListener('click', () => {
+            state.memos = state.memos.filter(m => m.id !== memo.id);
+            saveState(state);
+            renderMemos();
+            showToast('便签已删除');
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('[data-add-memo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const color = btn.getAttribute('data-add-memo');
+          const now = new Date();
+          const newMemo = {
+            id: 'm-' + Date.now(),
+            color,
+            content: '✨ 新建灵感便签：点击此处直接输入想法...',
+            updatedAt: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+          };
+          state.memos.unshift(newMemo);
+          saveState(state);
+          renderMemos();
+          showToast('已新建一张便利贴 📝');
+        });
+      });
+
+      // ==========================================
+      // 6. QUOTE & COPYWRITING COLLECTOR
+      // ==========================================
+      function copyTextToClipboard(text, btnElement) {
+        const triggerSuccess = () => {
+          if (btnElement) {
+            const originalHtml = btnElement.innerHTML;
+            btnElement.innerHTML = `<i class="fa-solid fa-check text-emerald-500"></i> <span>已复制</span>`;
+            setTimeout(() => {
+              btnElement.innerHTML = originalHtml;
+            }, 1600);
+          }
+          showToast('已复制文案到剪贴板 📋');
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(triggerSuccess).catch(() => {
+            fallbackCopy(text, triggerSuccess);
+          });
+        } else {
+          fallbackCopy(text, triggerSuccess);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          callback();
+        } catch (err) {
+          showToast('复制失败，请手动选中复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function renderQuotes() {
+        document.getElementById('navQuotesCount').textContent = state.quotes.length;
+
+        // Collect all unique tags
+        const tagSet = new Set();
+        state.quotes.forEach(q => {
+          (q.tags || []).forEach(t => tagSet.add(t));
+        });
+        const allTags = ['ALL', ...Array.from(tagSet)];
+
+        // Render Tag Pills
+        const tagContainer = document.getElementById('quoteTagFilterContainer');
+        tagContainer.innerHTML = '';
+        allTags.forEach(tag => {
+          const isActive = (state.quoteActiveTag || 'ALL') === tag;
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = `px-2.5 py-1 rounded-lg text-[11px] font-medium shrink-0 transition ${
+            isActive
+              ? 'bg-purple-600 text-white shadow-2xs'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-purple-50 dark:hover:bg-slate-700'
+          }`;
+          pill.textContent = tag === 'ALL' ? '全部标签' : tag;
+          pill.addEventListener('click', () => {
+            state.quoteActiveTag = tag;
+            saveState(state);
+            renderQuotes();
+          });
+          tagContainer.appendChild(pill);
+        });
+
+        // Filter quotes by tag + keyword
+        const query = (state.quoteSearchQuery || '').toLowerCase().trim();
+        const activeTag = state.quoteActiveTag || 'ALL';
+
+        const filtered = state.quotes.filter(q => {
+          const matchesTag = activeTag === 'ALL' || (q.tags && q.tags.includes(activeTag));
+          const matchesQuery = !query ||
+            q.content.toLowerCase().includes(query) ||
+            (q.author && q.author.toLowerCase().includes(query)) ||
+            (q.tags && q.tags.some(t => t.toLowerCase().includes(query)));
+          return matchesTag && matchesQuery;
+        });
+
+        const listContainer = document.getElementById('quotesListContainer');
+        if (filtered.length === 0) {
+          listContainer.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">未找到匹配的文案金句 ✨</div>`;
+          return;
+        }
+
+        listContainer.innerHTML = '';
+        filtered.forEach(quote => {
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 flex flex-col gap-2 hover:border-purple-300 dark:hover:border-purple-800 transition';
+
+          const tagsHtml = (quote.tags || []).map(t => `
+            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/70 text-purple-600 dark:text-purple-300 border border-purple-200/50 dark:border-purple-800/50">${escapeHtml(t)}</span>
+          `).join('');
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-medium select-all">“${escapeHtml(quote.content)}”</p>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-action="copy-quote" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-400 text-slate-600 dark:text-slate-300 flex items-center gap-1 transition">
+                  <i class="fa-regular fa-copy"></i> <span>复制</span>
+                </button>
+                <button type="button" data-action="delete-quote" title="删除文案" class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-500 flex items-center justify-center text-xs transition">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-1">${tagsHtml}</div>
+              <span class="text-[11px] text-slate-400 dark:text-slate-500">— ${escapeHtml(quote.author || '佚名')}</span>
+            </div>
+          `;
+
+          const copyBtn = card.querySelector('[data-action="copy-quote"]');
+          copyBtn.addEventListener('click', () => {
+            copyTextToClipboard(quote.content, copyBtn);
+          });
+
+          card.querySelector('[data-action="delete-quote"]').addEventListener('click', () => {
+            state.quotes = state.quotes.filter(q => q.id !== quote.id);
+            saveState(state);
+            renderQuotes();
+            showToast('已删除该条文案');
+          });
+
+          listContainer.appendChild(card);
+        });
+      }
+
+      document.getElementById('toggleQuoteFormBtn').addEventListener('click', () => {
+        const form = document.getElementById('addQuoteForm');
+        form.classList.toggle('hidden');
+        form.classList.toggle('flex');
+      });
+
+      document.getElementById('cancelQuoteFormBtn').addEventListener('click', () => {
+        const form = document.getElementById('addQuoteForm');
+        form.classList.add('hidden');
+        form.classList.remove('flex');
+      });
+
+      document.getElementById('quoteSearchInput').addEventListener('input', (e) => {
+        state.quoteSearchQuery = e.target.value;
+        renderQuotes();
+      });
+
+      document.getElementById('addQuoteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const contentEl = document.getElementById('quoteContentInput');
+        const authorEl = document.getElementById('quoteAuthorInput');
+        const tagsEl = document.getElementById('quoteTagsInput');
+
+        const content = contentEl.value.trim();
+        if (!content) return;
+
+        const author = authorEl.value.trim() || '灵感摘录';
+        const rawTags = tagsEl.value.trim();
+        const tags = rawTags
+          ? rawTags.split(/[\s,，]+/).filter(Boolean).map(t => (t.startsWith('#') ? t : `#${t}`))
+          : ['#金句'];
+
+        state.quotes.unshift({
+          id: 'q-' + Date.now(),
+          content,
+          author,
+          tags
+        });
+
+        contentEl.value = '';
+        authorEl.value = '';
+        tagsEl.value = '';
+        saveState(state);
+        renderQuotes();
+        showToast('已收录新文案到金句库 ✨');
+      });
+
+      // ==========================================
+      // 7. QUICK FINANCE
+      // ==========================================
+      const categoryIcons = {
+        '餐饮': '🍜',
+        '学习': '📚',
+        '娱乐': '🎮',
+        '日常': '🛍️'
+      };
+
+      function renderFinance() {
+        const txs = state.finance.transactions || [];
+        const budget = Number(state.finance.monthlyBudget) || 4500;
+        const today = getTodayStr();
+        const currentMonthPrefix = today.slice(0, 7); // YYYY-MM
+
+        document.getElementById('navFinanceCount').textContent = txs.length;
+        document.getElementById('financeTotalRecords').textContent = `共 ${txs.length} 笔`;
+
+        let todayExpense = 0;
+        let monthExpense = 0;
+        let monthIncome = 0;
+
+        txs.forEach(t => {
+          const amt = Number(t.amount) || 0;
+          if (t.type === 'expense') {
+            if (t.date === today) todayExpense += amt;
+            if ((t.date || '').startsWith(currentMonthPrefix)) monthExpense += amt;
+          } else if (t.type === 'income') {
+            if ((t.date || '').startsWith(currentMonthPrefix)) monthIncome += amt;
+          }
+        });
+
+        document.getElementById('financeTodayExpense').textContent = `¥${todayExpense.toFixed(2)}`;
+        document.getElementById('financeMonthExpense').textContent = `¥${monthExpense.toFixed(2)}`;
+        document.getElementById('financeMonthIncome').textContent = `¥${monthIncome.toFixed(2)}`;
+
+        const remaining = budget - monthExpense;
+        const remainRatio = Math.max(0, Math.min(100, (remaining / budget) * 100));
+
+        const budgetText = document.getElementById('financeBudgetText');
+        const budgetBar = document.getElementById('financeBudgetBar');
+
+        if (remaining >= 0) {
+          budgetText.textContent = `剩余 ¥${remaining.toFixed(0)} / ¥${budget}`;
+          budgetBar.style.width = `${remainRatio}%`;
+          budgetBar.className = `h-full rounded-full transition-all duration-300 ${
+            remainRatio > 30 ? 'bg-emerald-500' : 'bg-amber-500'
+          }`;
+        } else {
+          budgetText.textContent = `已超支 ¥${Math.abs(remaining).toFixed(0)} / ¥${budget}`;
+          budgetBar.style.width = '100%';
+          budgetBar.className = 'h-full rounded-full transition-all duration-300 bg-rose-500';
+        }
+
+        const listContainer = document.getElementById('financeListContainer');
+        const displayTxs = currentNavView === 'finance' ? txs : txs.slice(0, 5);
+
+        if (displayTxs.length === 0) {
+          listContainer.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">暂无账单流水记录</div>`;
+          return;
+        }
+
+        listContainer.innerHTML = '';
+        displayTxs.forEach(tx => {
+          const isExp = tx.type === 'expense';
+          const emoji = categoryIcons[tx.category] || '💳';
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 text-xs';
+
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 flex items-center justify-center text-sm shadow-2xs shrink-0">${emoji}</span>
+              <div class="truncate">
+                <div class="font-medium text-slate-800 dark:text-slate-100 truncate">${escapeHtml(tx.note)}</div>
+                <div class="text-[10px] text-slate-400 font-mono">${escapeHtml(tx.category)} · ${escapeHtml(tx.date || today)} ${escapeHtml(tx.time || '')}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-mono font-bold ${isExp ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">
+                ${isExp ? '-' : '+'}¥${Number(tx.amount).toFixed(2)}
+              </span>
+              <button type="button" data-action="delete-tx" title="删除账单" class="w-5 h-5 rounded-md text-slate-400 hover:text-rose-500 flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          `;
+
+          row.querySelector('[data-action="delete-tx"]').addEventListener('click', () => {
+            state.finance.transactions = state.finance.transactions.filter(item => item.id !== tx.id);
+            saveState(state);
+            renderFinance();
+            showToast('已删除一条账单记录');
+          });
+
+          listContainer.appendChild(row);
+        });
+      }
+
+      document.getElementById('editBudgetBtn').addEventListener('click', () => {
+        const box = document.getElementById('budgetEditorBox');
+        const input = document.getElementById('monthlyBudgetInput');
+        input.value = state.finance.monthlyBudget || 4500;
+        box.classList.toggle('hidden');
+        box.classList.toggle('flex');
+      });
+
+      document.getElementById('saveBudgetBtn').addEventListener('click', () => {
+        const val = parseFloat(document.getElementById('monthlyBudgetInput').value);
+        if (val && val > 0) {
+          state.finance.monthlyBudget = val;
+          saveState(state);
+          renderFinance();
+          const box = document.getElementById('budgetEditorBox');
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+          showToast(`本月预算已更新为 ¥${val}`);
+        }
+      });
+
+      document.getElementById('addFinanceForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('financeTypeSelect').value;
+        const category = document.getElementById('financeCategorySelect').value;
+        const amountEl = document.getElementById('financeAmountInput');
+        const noteEl = document.getElementById('financeNoteInput');
+
+        const amount = parseFloat(amountEl.value);
+        const note = noteEl.value.trim();
+        if (!amount || amount <= 0 || !note) return;
+
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        state.finance.transactions.unshift({
+          id: 'f-' + Date.now(),
+          type,
+          category,
+          amount,
+          note,
+          date: getTodayStr(),
+          time: timeStr
+        });
+
+        amountEl.value = '';
+        noteEl.value = '';
+        saveState(state);
+        renderFinance();
+        showToast(`记账成功：${category} ${type === 'expense' ? '-' : '+'}¥${amount.toFixed(2)}`);
+      });
+
+      // ==========================================
+      // 8. EXPORT / IMPORT JSON & RESET DEMO DATA
+      // ==========================================
+      function exportDataToJson() {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `汤圆大王的个人工作站_备份_${getTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已成功导出 JSON 备份文件 📦');
+      }
+
+      function triggerImportJson() {
+        document.getElementById('jsonFileInput').click();
+      }
+
+      document.getElementById('jsonFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const imported = JSON.parse(evt.target.result);
+            if (!imported || typeof imported !== 'object') {
+              showToast('JSON 格式无效，请检查备份文件', 'fa-solid fa-circle-exclamation text-rose-500');
+              return;
+            }
+            state = Object.assign(getDefaultSeedState(), imported);
+            saveState(state);
+            renderAll();
+            showToast('🎉 数据导入成功，工作台已恢复！');
+          } catch (err) {
+            showToast('解析 JSON 失败，请确认文件格式正确', 'fa-solid fa-circle-exclamation text-rose-500');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      ['sidebarExportBtn', 'topExportBtn', 'dataPageExportBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', exportDataToJson);
+      });
+
+      ['sidebarImportBtn', 'topImportBtn', 'dataPageImportBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', triggerImportJson);
+      });
+
+      document.getElementById('resetDemoDataBtn').addEventListener('click', () => {
+        openConfirmModal(
+          '恢复默认演示数据',
+          '确定要将所有模块重置为初始演示数据吗？您当前自定义的修改将被覆盖（建议先导出 JSON 备份）。',
+          () => {
+            state = getDefaultSeedState();
+            saveState(state);
+            renderAll();
+            showToast('已恢复初始演示数据 ✨');
+          }
+        );
+      });
+
+      // ==========================================
+      // INITIALIZATION & RENDER ALL
+      // ==========================================
+      function renderAll() {
+        applyTheme();
+        applySidebarState();
+        updateClockAndGreeting();
+        renderPomodoro();
+        renderWaterTracker();
+        renderHabits();
+        renderTodos();
+        renderSchedules();
+        renderMemos();
+        renderQuotes();
+        renderFinance();
+        updateDailyCompletion();
+        updateStorageBadge(JSON.stringify(state));
+      }
+
+      renderAll();
+
+      // Update real-time clock every second & refresh schedule highlight every minute
+      setInterval(() => {
+        updateClockAndGreeting();
+        if (new Date().getSeconds() === 0) {
+          renderSchedules();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
