@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
-    tailwind.config = {
+    if (window.tailwind) window.tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -154,6 +154,11 @@
     #sidebar {
       transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* Keep the confirmation usable even while the utility stylesheet is loading. */
+    #confirmModal.hidden, #storageWarning[hidden], #recoverRawBtn[hidden] { display: none; }
+    #confirmModal.flex { display: flex; position: fixed; inset: 0; z-index: 50; align-items: center; justify-content: center; }
+    #confirmModalDesc { white-space: pre-line; overflow-wrap: anywhere; max-height: 40vh; overflow-y: auto; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row selection:bg-indigo-500 selection:text-white overflow-x-hidden">
@@ -162,7 +167,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Confirmation / Reset Modal -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+  <div id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDesc" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bento-card max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center gap-3 mb-3">
         <div class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
@@ -211,13 +216,13 @@
         <button type="button" data-nav="quotes" class="nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all shrink-0">
           <i class="fa-solid fa-feather-pointed w-5 text-center text-base"></i>
           <span class="sidebar-text">文案金句库</span>
-          <span id="navQuotesCount" class="sidebar-text ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0</span>
+          <span id="navQuotesCount" class="sidebar-text ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"></span>
         </button>
 
         <button type="button" data-nav="finance" class="nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all shrink-0">
           <i class="fa-solid fa-wallet w-5 text-center text-base"></i>
           <span class="sidebar-text">账单明细</span>
-          <span id="navFinanceCount" class="sidebar-text ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0</span>
+          <span id="navFinanceCount" class="sidebar-text ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"></span>
         </button>
 
         <button type="button" data-nav="data" class="nav-item group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-all shrink-0">
@@ -232,8 +237,8 @@
       <div class="sidebar-text p-3 rounded-xl bg-cream-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
           <span>本地存储状态</span>
-          <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 实时同步
+          <span id="storageStatus" class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 本地已保存
           </span>
         </div>
         <div class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between">
@@ -263,6 +268,10 @@
 
     <!-- 1. TOP STATUS BAR -->
     <header class="sticky top-0 z-20 bg-[#F7F5F0]/85 dark:bg-[#0B0F19]/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 px-4 lg:px-7 py-3">
+      <div id="storageWarning" role="alert" hidden class="max-w-[1600px] mx-auto mb-2 text-xs text-rose-600 dark:text-rose-300">
+        <span id="storageMessage"></span>
+        <button id="recoverRawBtn" type="button" hidden class="ml-2 underline">导出原始数据</button>
+      </div>
       <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
 
         <!-- Left: Dynamic Greeting & Real-time Clock -->
@@ -604,7 +613,7 @@
           <div id="budgetEditorBox" class="hidden items-center justify-between gap-2 p-2.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60">
             <span class="text-xs font-medium text-slate-700 dark:text-slate-200">本月预算上限 (¥):</span>
             <div class="flex items-center gap-1.5">
-              <input id="monthlyBudgetInput" type="number" min="100" step="100" class="w-28 px-2.5 py-1 rounded-lg text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white" />
+              <input id="monthlyBudgetInput" type="number" required min="100" step="100" class="w-28 px-2.5 py-1 rounded-lg text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white" />
               <button id="saveBudgetBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">保存</button>
             </div>
           </div>
@@ -684,7 +693,7 @@
               </div>
               <div>
                 <h2 class="text-lg font-bold text-slate-800 dark:text-white">数据中心与备份恢复 · Data Management</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">所有工作站数据实时保存在浏览器本地 `localStorage` 中，支持随时导出 JSON 备份或跨设备迁移</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">数据保存在当前浏览器的本地存储中。更换设备、系统或浏览器前请导出 JSON 备份，访客模式结束后数据可能丢失。</p>
               </div>
             </div>
           </div>
@@ -711,7 +720,7 @@
                   <i class="fa-solid fa-file-arrow-up"></i>
                 </div>
                 <h3 class="font-bold text-sm text-slate-800 dark:text-white">导入备份数据 (JSON)</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">从本地选择之前导出的 LifeOS JSON 备份文件，立即恢复所有模块状态与历史记录。</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">从本地选择之前导出的 LifeOS JSON 备份文件，校验并确认后恢复模块状态与历史记录。</p>
               </div>
               <button id="dataPageImportBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center justify-center gap-2">
                 <i class="fa-solid fa-upload"></i> 选择 JSON 文件导入
@@ -766,6 +775,7 @@
         return {
           theme: 'light',
           sidebarCollapsed: false,
+          trackingDate: today,
           waterCups: 5, // 5 * 250ml = 1250ml
           habits: [
             {
@@ -889,45 +899,225 @@
         };
       }
 
-      // Safe localStorage read/write
+      // V1 data may lack optional fields. Never fill a missing collection with demo rows.
+      function emptyState() {
+        return {
+          theme: 'light', sidebarCollapsed: false, trackingDate: getTodayStr(), waterCups: 0,
+          habits: [], todos: [], todoFilter: 'all', schedules: [], memos: [], quotes: [],
+          quoteActiveTag: 'ALL', quoteSearchQuery: '', finance: { monthlyBudget: 4500, transactions: [] }
+        };
+      }
+
+      function check(ok, field) {
+        if (!ok) throw new Error(field);
+      }
+
+      function isRecord(value) {
+        return value !== null && typeof value === 'object' && !Array.isArray(value);
+      }
+
+      function validDate(value) {
+        return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+          Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+      }
+
+      function validTime(value) {
+        return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+      }
+
+      function count(value, field, max = Number.MAX_SAFE_INTEGER - 1) {
+        if (typeof value === 'string' && /^\d+$/.test(value)) value = Number(value);
+        check(Number.isSafeInteger(value) && value >= 0 && value <= max, field);
+        return value;
+      }
+
+      function money(value, field) {
+        if (typeof value === 'string' && /^\d+(\.\d+)?$/.test(value)) value = Number(value);
+        check(typeof value === 'number' && value > 0, field);
+        const cents = Math.round(value * 100);
+        check(Number.isSafeInteger(cents) && cents / 100 === value, field);
+        return value;
+      }
+
+      function normalizeState(input, base = emptyState()) {
+        const keys = ['waterCups', 'habits', 'todos', 'schedules', 'memos', 'quotes', 'finance'];
+        check(isRecord(input) && keys.some(k => Object.hasOwn(input, k)), '工作站数据');
+        const data = { ...base, ...input };
+        check(['light', 'dark'].includes(data.theme) && typeof data.sidebarCollapsed === 'boolean', '界面设置');
+        check(['all', 'active', 'completed'].includes(data.todoFilter), '待办筛选');
+        check(typeof data.quoteSearchQuery === 'string' && typeof data.quoteActiveTag === 'string', '文案筛选');
+        check(validDate(data.trackingDate), '打卡日期');
+        data.waterCups = count(data.waterCups, '饮水杯数', 8);
+
+        function rows(list, field) {
+          check(Array.isArray(list) && list.every(isRecord), field);
+          return list;
+        }
+        function text(value, field) {
+          check(typeof value === 'string' && value.trim().length > 0, field);
+        }
+        data.habits = rows(data.habits, '习惯列表').map(item => {
+          const h = { todayDone: false, todayCount: 0, streak: 0, unit: '次', ...item };
+          text(h.name, '习惯名称');
+          check(typeof h.unit === 'string' && typeof h.todayDone === 'boolean', '习惯');
+          h.todayCount = count(h.todayCount, '今日累计');
+          h.streak = count(h.streak, '连续天数');
+          const history = h.history7 ?? [];
+          check(Array.isArray(history) && history.length <= 7 && history.every(x => typeof x === 'boolean'), '打卡历史');
+          h.history7 = Array(7 - history.length).fill(false).concat(history);
+          h.history7[6] = h.todayDone;
+          return h;
+        });
+        data.todos = rows(data.todos, '待办列表').map(item => {
+          const t = { priority: 'medium', completed: false, ...item };
+          text(t.text, '待办内容');
+          check(typeof t.completed === 'boolean' && ['low', 'medium', 'high'].includes(t.priority), '待办');
+          return t;
+        });
+        rows(data.schedules, '日程列表').forEach(s => {
+          text(s.title, '日程标题');
+          check(validTime(s.start) && validTime(s.end), '日程时间');
+        });
+        rows(data.memos, '便签列表').forEach(m => {
+          check(typeof m.content === 'string' && typeof (m.updatedAt ?? '') === 'string', '便签内容');
+          check(['yellow', 'green', 'blue', 'pink'].includes(m.color ?? 'yellow'), '便签颜色');
+        });
+        rows(data.quotes, '文案列表').forEach(q => {
+          text(q.content, '文案内容');
+          const tags = q.tags ?? [];
+          check(typeof (q.author ?? '') === 'string' && Array.isArray(tags) &&
+            tags.every(t => typeof t === 'string'), '文案作者或标签');
+        });
+        if (!data.quotes.some(q => q.tags?.includes(data.quoteActiveTag))) data.quoteActiveTag = 'ALL';
+
+        check(isRecord(data.finance), '账单');
+        const finance = { ...data.finance };
+        // Preserve positive legacy budgets, even if they do not match the editor's step.
+        let budget = finance.monthlyBudget === undefined ? base.finance.monthlyBudget : finance.monthlyBudget;
+        if (typeof budget === 'string' && /^\d+(\.\d+)?$/.test(budget)) budget = Number(budget);
+        check(typeof budget === 'number' && budget > 0 && Number.isSafeInteger(Math.round(budget * 100)), '月预算');
+        finance.monthlyBudget = budget;
+        let total = 0;
+        finance.transactions = rows(finance.transactions, '账单流水').map(tx => {
+          check(['income', 'expense'].includes(tx.type), '收支类型');
+          text(tx.category, '账单分类');
+          check(typeof (tx.note ?? '') === 'string' && validDate(tx.date) &&
+            (!Object.hasOwn(tx, 'time') || tx.time === '' || validTime(tx.time)), '账单日期、时间或备注');
+          const amount = money(tx.amount, '账单金额');
+          total += Math.round(amount * 100);
+          check(Number.isSafeInteger(total), '累计金额过大');
+          return { ...tx, amount };
+        });
+        data.finance = finance;
+        return data;
+      }
+
+      // Use local calendar dates, independent of the number of hours in a day.
+      function advanceDay(data) {
+        const today = getTodayStr();
+        const days = (Date.parse(today) - Date.parse(data.trackingDate)) / 86400000;
+        if (days <= 0) return data;
+        const shift = Math.min(days, 7);
+        const habits = data.habits.map(h => ({
+          ...h, todayDone: false, todayCount: 0,
+          streak: days === 1 && h.todayDone ? h.streak : 0,
+          history7: h.history7.slice(shift).concat(Array(shift).fill(false))
+        }));
+        return { ...data, trackingDate: today, waterCups: 0, habits };
+      }
+
+      let storedRaw;
+      let damaged = false;
+      let state;
+      const errorIcon = 'fa-solid fa-circle-exclamation text-rose-500';
+
+      function storageMessage(message = '') {
+        document.getElementById('storageWarning').hidden = !message;
+        document.getElementById('storageMessage').textContent = message;
+        document.getElementById('recoverRawBtn').hidden = !damaged;
+        const status = document.getElementById('storageStatus');
+        status.className = message ? 'text-rose-500 font-medium' : 'text-emerald-600 dark:text-emerald-400 font-medium';
+        status.textContent = message ? '未同步' : '● 本地已保存';
+      }
+
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            const seed = getDefaultSeedState();
-            saveState(seed);
-            return seed;
-          }
-          const parsed = JSON.parse(raw);
-          return Object.assign(getDefaultSeedState(), parsed);
-        } catch (err) {
-          return getDefaultSeedState();
+          storedRaw = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          storageMessage('无法读取浏览器存储，已暂停写入。请允许本地存储后重新加载。');
+          return emptyState();
         }
-      }
-
-      function saveState(nextState) {
+        if (storedRaw === null) {
+          const seed = getDefaultSeedState();
+          saveState(seed);
+          return seed;
+        }
+        let loaded, previous;
         try {
-          const serialized = JSON.stringify(nextState);
+          previous = JSON.parse(storedRaw);
+          loaded = normalizeState(previous);
+        } catch {
+          damaged = true;
+          storageMessage('本地数据无法解析或格式异常，已保护原文并暂停自动保存。请先导出原始数据，再导入备份或确认重置。');
+          return emptyState();
+        }
+        const current = advanceDay(loaded);
+        if (current !== loaded || !Object.hasOwn(previous, 'trackingDate')) saveState(current);
+        return current;
+      }
+
+      // Keep the previous UI and storage intact when a replacement cannot be saved.
+      function saveState(next, replace = false) {
+        if (storedRaw === undefined || (damaged && !replace)) {
+          showToast('存储受保护，未保存。请查看顶部提示。', errorIcon);
+          return false;
+        }
+        let serialized;
+        try {
+          serialized = JSON.stringify(next);
+          if (localStorage.getItem(STORAGE_KEY) !== storedRaw) {
+            storageMessage('其他页面已更改本地数据，本页写入已暂停。请先导出本页需要的内容，再刷新。');
+            showToast('数据已变化，本次操作未保存', errorIcon);
+            return false;
+          }
           localStorage.setItem(STORAGE_KEY, serialized);
-          updateStorageBadge(serialized);
-        } catch (err) {
-          // Ignore quota or sandbox security errors safely
+        } catch {
+          storageMessage('本次写入失败，请检查浏览器存储权限或剩余空间。未保存的便签请先导出备份。');
+          showToast('无法写入本地存储，本次操作未保存', errorIcon);
+          return false;
+        }
+        storedRaw = serialized;
+        damaged = false;
+        state = next;
+        storageMessage();
+        updateCounts();
+        updateStorageBadge();
+        return true;
+      }
+
+      function updateCounts() {
+        const total = state.finance.transactions.length;
+        document.getElementById('navFinanceCount').textContent = total;
+        document.getElementById('financeTotalRecords').textContent = `共 ${total} 笔`;
+        document.getElementById('navQuotesCount').textContent = state.quotes.length;
+      }
+
+      function updateStorageBadge() {
+        const kb = (new Blob([storedRaw ?? '']).size / 1024).toFixed(1);
+        document.getElementById('storageSizeBadge').textContent = `${kb} KB`;
+        const preview = document.getElementById('rawJsonPreview');
+        if (document.getElementById('moduleDataManage').classList.contains('hidden')) {
+          preview.textContent = '';
+          return;
+        }
+        try {
+          preview.textContent = !storedRaw || damaged ? (storedRaw ?? '') : JSON.stringify(JSON.parse(storedRaw), null, 2);
+        } catch {
+          preview.textContent = storedRaw;
         }
       }
 
-      function updateStorageBadge(serializedStr) {
-        const badge = document.getElementById('storageSizeBadge');
-        const rawPreview = document.getElementById('rawJsonPreview');
-        if (badge && serializedStr) {
-          const kb = (new Blob([serializedStr]).size / 1024).toFixed(1);
-          badge.textContent = `${kb} KB`;
-        }
-        if (rawPreview && state) {
-          rawPreview.textContent = JSON.stringify(state, null, 2);
-        }
-      }
-
-      let state = loadState();
+      state = loadState();
       let currentNavView = 'overview'; // 'overview' | 'quotes' | 'finance' | 'data'
 
       // Toast Notification Utility
@@ -951,6 +1141,7 @@
 
       // Custom Confirm Modal Utility
       let confirmCallback = null;
+      let previousFocus;
       function openConfirmModal(title, desc, onConfirm) {
         const modal = document.getElementById('confirmModal');
         document.getElementById('confirmModalTitle').textContent = title;
@@ -958,6 +1149,8 @@
         confirmCallback = onConfirm;
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        previousFocus = document.activeElement;
+        document.getElementById('confirmCancelBtn').focus();
       }
 
       function closeConfirmModal() {
@@ -965,16 +1158,41 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
         confirmCallback = null;
+        previousFocus?.focus({ preventScroll: true });
       }
 
       document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
       document.getElementById('confirmOkBtn').addEventListener('click', () => {
-        if (typeof confirmCallback === 'function') confirmCallback();
+        const action = confirmCallback;
         closeConfirmModal();
+        if (action) action();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && confirmCallback) closeConfirmModal();
       });
 
+      // Legacy backups can contain duplicated or missing ids. Remove only the selected object.
+      function confirmDelete(key, item, label, detail, render) {
+        const excerpt = detail.length > 120 ? detail.slice(0, 120) + '…' : detail;
+        openConfirmModal('删除' + label, `确定删除这条${label}吗？删除后无法撤销。\n${excerpt}`, () => {
+          const list = key === 'transactions' ? state.finance.transactions : state[key];
+          if (!list.includes(item)) return showToast('列表已更新，请重新选择', errorIcon);
+          const remaining = list.filter(entry => entry !== item);
+          const next = { ...state };
+          if (key === 'transactions') next.finance = { ...state.finance, transactions: remaining };
+          else next[key] = remaining;
+          if (key === 'quotes' && !remaining.some(q => q.tags?.includes(next.quoteActiveTag))) {
+            next.quoteActiveTag = 'ALL';
+          }
+          if (!saveState(next)) return;
+          render();
+          updateDailyCompletion();
+          showToast(`已删除一条${label}记录`);
+        });
+      }
+
       function escapeHtml(str) {
-        return String(str || '')
+        return String(str ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -1017,15 +1235,13 @@
       }
 
       document.getElementById('themeToggleBtn').addEventListener('click', () => {
-        state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        saveState(state);
+        if (!saveState({ ...state, theme: state.theme === 'dark' ? 'light' : 'dark' })) return;
         applyTheme();
         showToast(state.theme === 'dark' ? '已切换至深色模式 🌙' : '已切换至奶油浅色模式 ☀️');
       });
 
       document.getElementById('sidebarCollapseBtn').addEventListener('click', () => {
-        state.sidebarCollapsed = !state.sidebarCollapsed;
-        saveState(state);
+        if (!saveState({ ...state, sidebarCollapsed: !state.sidebarCollapsed })) return;
         applySidebarState();
       });
 
@@ -1091,7 +1307,7 @@
         } else if (view === 'data') {
           moduleDataManage.classList.remove('hidden');
           moduleDataManage.classList.add('flex');
-          updateStorageBadge(JSON.stringify(state));
+          updateStorageBadge();
         }
 
         renderFinance();
@@ -1146,11 +1362,14 @@
       }
 
       // Pomodoro Timer (25 mins = 1500 seconds)
-      let pomoSecondsLeft = 25 * 60;
+      const focusDuration = 25 * 60 * 1000;
+      let pomoRemaining = focusDuration;
+      let pomoDeadline = null;
       let pomoInterval = null;
-      let pomoRunning = false;
 
       function renderPomodoro() {
+        const pomoRunning = pomoDeadline !== null;
+        const pomoSecondsLeft = Math.ceil(pomoRemaining / 1000);
         const m = String(Math.floor(pomoSecondsLeft / 60)).padStart(2, '0');
         const s = String(pomoSecondsLeft % 60).padStart(2, '0');
         document.getElementById('pomoTimeDisplay').textContent = `${m}:${s}`;
@@ -1165,39 +1384,40 @@
         }
       }
 
+      function stopPomodoro() {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoDeadline = null;
+      }
+
+      function tickPomodoro() {
+        if (pomoDeadline === null) return;
+        pomoRemaining = Math.max(0, pomoDeadline - Date.now());
+        if (!pomoRemaining) {
+          stopPomodoro();
+          pomoRemaining = focusDuration;
+          showToast('🎉 恭喜完成一个完整番茄钟！起来活动喝杯水吧！');
+        }
+        renderPomodoro();
+      }
+
       document.getElementById('pomoToggleBtn').addEventListener('click', () => {
-        if (pomoRunning) {
-          clearInterval(pomoInterval);
-          pomoInterval = null;
-          pomoRunning = false;
+        if (pomoDeadline !== null) {
+          tickPomodoro();
+          if (pomoDeadline === null) return;
+          stopPomodoro();
           showToast('番茄钟已暂停 ⏸️');
         } else {
-          pomoRunning = true;
-          showToast('开始 25 分钟专注番茄钟 🍅');
-          pomoInterval = setInterval(() => {
-            if (pomoSecondsLeft > 0) {
-              pomoSecondsLeft--;
-              renderPomodoro();
-            } else {
-              clearInterval(pomoInterval);
-              pomoInterval = null;
-              pomoRunning = false;
-              pomoSecondsLeft = 25 * 60;
-              renderPomodoro();
-              showToast('🎉 恭喜完成一个完整番茄钟！起来活动喝杯水吧！');
-            }
-          }, 1000);
+          pomoDeadline = Date.now() + pomoRemaining;
+          pomoInterval = setInterval(tickPomodoro, 1000);
+          showToast(pomoRemaining === focusDuration ? '开始 25 分钟专注番茄钟 🍅' : '继续专注 🍅');
         }
         renderPomodoro();
       });
 
       document.getElementById('pomoResetBtn').addEventListener('click', () => {
-        if (pomoInterval) {
-          clearInterval(pomoInterval);
-          pomoInterval = null;
-        }
-        pomoRunning = false;
-        pomoSecondsLeft = 25 * 60;
+        stopPomodoro();
+        pomoRemaining = focusDuration;
         renderPomodoro();
         showToast('番茄钟已重置为 25:00');
       });
@@ -1228,13 +1448,8 @@
             <span class="text-[10px] font-mono mt-1 font-semibold">${i * 250}</span>
           `;
           btn.addEventListener('click', () => {
-            // Clicking the exact current level toggles it off by 1, otherwise sets to i
-            if (state.waterCups === i) {
-              state.waterCups = i - 1;
-            } else {
-              state.waterCups = i;
-            }
-            saveState(state);
+            const waterCups = state.waterCups === i ? i - 1 : i;
+            if (!saveState({ ...state, waterCups })) return;
             renderWaterTracker();
             updateDailyCompletion();
             if (state.waterCups === 8) {
@@ -1255,7 +1470,8 @@
           return;
         }
 
-        const dayLabels = ['一', '二', '三', '四', '五', '六', '今'];
+        const weekday = new Date().getDay();
+        const dayLabels = Array.from({ length: 7 }, (_, i) => i === 6 ? '今' : '日一二三四五六'[(weekday + i + 1) % 7]);
         container.innerHTML = '';
 
         state.habits.forEach(habit => {
@@ -1267,12 +1483,7 @@
           }`;
 
           // 7-day mini dots
-          const history7 = Array.isArray(habit.history7) && habit.history7.length === 7
-            ? habit.history7
-            : [true, false, true, true, true, false, habit.todayDone];
-          history7[6] = habit.todayDone;
-
-          const dotsHtml = history7.map((done, idx) => `
+          const dotsHtml = habit.history7.map((done, idx) => `
             <div class="flex flex-col items-center gap-0.5" title="${idx === 6 ? '今天' : '前' + (6 - idx) + '天'}: ${done ? '已打卡' : '未打卡'}">
               <span class="w-2.5 h-2.5 rounded-full transition ${
                 done
@@ -1297,7 +1508,7 @@
                 <div class="truncate">
                   <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate ${habit.todayDone ? 'line-through opacity-75' : ''}">${escapeHtml(habit.name)}</div>
                   <div class="text-[11px] text-slate-400 dark:text-slate-500">
-                    今日累计: <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">${habit.todayCount}</span> ${escapeHtml(habit.unit || '次')}
+                    今日累计: <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(habit.todayCount)}</span> ${escapeHtml(habit.unit || '次')}
                   </div>
                 </div>
               </div>
@@ -1308,7 +1519,7 @@
                   +1 ${escapeHtml(habit.unit || '次')}
                 </button>
                 <div class="px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-200/60 dark:border-amber-800/50 text-amber-600 dark:text-amber-400 text-xs font-mono font-bold flex items-center gap-1" title="连续打卡天数 Streak">
-                  <span>🔥</span><span>${habit.streak}天</span>
+                  <span>🔥</span><span>${escapeHtml(habit.streak)}天</span>
                 </div>
                 <button type="button" data-action="delete-habit" title="删除此打卡项" class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center text-xs transition">
                   <i class="fa-solid fa-trash-can"></i>
@@ -1325,44 +1536,33 @@
             </div>
           `;
 
-          // Toggle Habit Done
-          item.querySelector('[data-action="toggle-habit"]').addEventListener('click', () => {
-            habit.todayDone = !habit.todayDone;
-            if (habit.todayDone) {
-              if (habit.todayCount === 0) habit.todayCount = 1;
-              habit.streak += 1;
-              habit.history7[6] = true;
-              showToast(`打卡成功：「${habit.name}」连续 ${habit.streak} 天 🔥`);
-            } else {
-              habit.streak = Math.max(0, habit.streak - 1);
-              habit.history7[6] = false;
+          function saveHabit(done, count) {
+            const streak = Math.max(0, habit.streak + Number(done) - Number(habit.todayDone));
+            if (count >= Number.MAX_SAFE_INTEGER || streak >= Number.MAX_SAFE_INTEGER) {
+              return showToast('打卡数已达到可保存上限', errorIcon);
             }
-            saveState(state);
+            const updated = { ...habit, todayDone: done, todayCount: count, streak,
+              history7: [...habit.history7.slice(0, 6), done] };
+            if (!saveState({ ...state, habits: state.habits.map(h => h === habit ? updated : h) })) return;
             renderHabits();
             updateDailyCompletion();
+            return updated;
+          }
+
+          item.querySelector('[data-action="toggle-habit"]').addEventListener('click', () => {
+            const done = !habit.todayDone;
+            const updated = saveHabit(done, done ? Math.max(1, habit.todayCount) : habit.todayCount);
+            if (updated?.todayDone) showToast(`打卡成功：「${habit.name}」连续 ${updated.streak} 天 🔥`);
           });
 
-          // Increment Habit Count (+1)
           item.querySelector('[data-action="increment-habit"]').addEventListener('click', () => {
-            habit.todayCount += 1;
-            if (!habit.todayDone) {
-              habit.todayDone = true;
-              habit.streak += 1;
-              habit.history7[6] = true;
-            }
-            saveState(state);
-            renderHabits();
-            updateDailyCompletion();
-            showToast(`${habit.name} +1 ${habit.unit || '次'}（今日共 ${habit.todayCount} ${habit.unit || '次'}）`);
+            const updated = saveHabit(true, habit.todayCount + 1);
+            if (updated) showToast(`${habit.name} +1 ${habit.unit || '次'}（今日共 ${updated.todayCount} ${habit.unit || '次'}）`);
           });
 
           // Delete Habit
           item.querySelector('[data-action="delete-habit"]').addEventListener('click', () => {
-            state.habits = state.habits.filter(h => h.id !== habit.id);
-            saveState(state);
-            renderHabits();
-            updateDailyCompletion();
-            showToast(`已移除习惯「${habit.name}」`);
+            confirmDelete('habits', habit, '习惯', habit.name, renderHabits);
           });
 
           container.appendChild(item);
@@ -1377,7 +1577,7 @@
         const unit = unitInput.value.trim() || '次';
         if (!name) return;
 
-        state.habits.unshift({
+        const habit = {
           id: 'h-' + Date.now(),
           name,
           unit,
@@ -1385,9 +1585,9 @@
           todayCount: 0,
           streak: 0,
           history7: [false, false, false, false, false, false, false]
-        });
+        };
+        if (!saveState({ ...state, habits: [habit, ...state.habits] })) return;
         nameInput.value = '';
-        saveState(state);
         renderHabits();
         updateDailyCompletion();
         showToast(`已添加新打卡项：「${name}」`);
@@ -1466,18 +1666,14 @@
           `;
 
           row.querySelector('[data-action="toggle-todo"]').addEventListener('click', () => {
-            todo.completed = !todo.completed;
-            saveState(state);
+            const todos = state.todos.map(t => t === todo ? { ...t, completed: !t.completed } : t);
+            if (!saveState({ ...state, todos })) return;
             renderTodos();
             updateDailyCompletion();
           });
 
           row.querySelector('[data-action="delete-todo"]').addEventListener('click', () => {
-            state.todos = state.todos.filter(t => t.id !== todo.id);
-            saveState(state);
-            renderTodos();
-            updateDailyCompletion();
-            showToast('已删除待办事项');
+            confirmDelete('todos', todo, '待办', todo.text, renderTodos);
           });
 
           container.appendChild(row);
@@ -1486,8 +1682,7 @@
 
       document.querySelectorAll('.todo-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.todoFilter = btn.getAttribute('data-todo-filter');
-          saveState(state);
+          if (!saveState({ ...state, todoFilter: btn.getAttribute('data-todo-filter') })) return;
           renderTodos();
         });
       });
@@ -1499,14 +1694,9 @@
         const text = input.value.trim();
         if (!text) return;
 
-        state.todos.unshift({
-          id: 't-' + Date.now(),
-          text,
-          priority,
-          completed: false
-        });
+        const todo = { id: 't-' + Date.now(), text, priority, completed: false };
+        if (!saveState({ ...state, todos: [todo, ...state.todos] })) return;
         input.value = '';
-        saveState(state);
         renderTodos();
         updateDailyCompletion();
         showToast('已添加待办事项 ✅');
@@ -1537,8 +1727,8 @@
         sorted.forEach(item => {
           const startMins = timeToMinutes(item.start);
           const endMins = timeToMinutes(item.end);
-          const isCurrent = currentMins >= startMins && currentMins <= endMins;
-          const isPast = currentMins > endMins;
+          const isCurrent = currentMins >= startMins && currentMins < endMins;
+          const isPast = currentMins >= endMins;
 
           const node = document.createElement('div');
           node.className = 'relative group';
@@ -1576,10 +1766,7 @@
           `;
 
           node.querySelector('[data-action="delete-schedule"]').addEventListener('click', () => {
-            state.schedules = state.schedules.filter(s => s.id !== item.id);
-            saveState(state);
-            renderSchedules();
-            showToast('已删除日程时间段');
+            confirmDelete('schedules', item, '日程', `${item.start}–${item.end} ${item.title}`, renderSchedules);
           });
 
           container.appendChild(node);
@@ -1592,16 +1779,13 @@
         const end = document.getElementById('scheduleEndInput').value;
         const titleInput = document.getElementById('scheduleTitleInput');
         const title = titleInput.value.trim();
-        if (!start || !end || !title) return;
-
-        state.schedules.push({
-          id: 's-' + Date.now(),
-          start,
-          end,
-          title
-        });
+        if (!title) return;
+        if (!validTime(start) || !validTime(end) || end <= start) {
+          return showToast('今日日程的结束时间须晚于开始时间', errorIcon);
+        }
+        const schedule = { id: 's-' + Date.now(), start, end, title };
+        if (!saveState({ ...state, schedules: [...state.schedules, schedule] })) return;
         titleInput.value = '';
-        saveState(state);
         renderSchedules();
         showToast(`已添加日程：${start} - ${end}`);
       });
@@ -1642,7 +1826,7 @@
               </button>
             </div>
 
-            <textarea rows="4" aria-label="灵感便签内容" class="memo-textarea w-full bg-transparent text-xs leading-relaxed font-medium focus:outline-none resize-none placeholder:opacity-50" placeholder="输入灵感备忘内容...">${escapeHtml(memo.content)}</textarea>
+            <textarea rows="4" aria-label="灵感便签内容" class="memo-textarea w-full bg-transparent text-xs leading-relaxed font-medium focus:outline-none resize-none placeholder:opacity-50" placeholder="输入灵感备忘内容..."></textarea>
 
             <div class="flex items-center justify-between text-[10px] opacity-70 font-mono">
               <span>点击直接编辑</span>
@@ -1652,30 +1836,35 @@
 
           // Live edit content
           const textarea = card.querySelector('.memo-textarea');
+          textarea.value = memo.content;
           const timeSpan = card.querySelector('.memo-time');
           textarea.addEventListener('input', () => {
+            // Keep a failed edit in memory for retry or export. Never mark it saved.
             memo.content = textarea.value;
             const now = new Date();
-            memo.updatedAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} 已保存`;
-            timeSpan.textContent = memo.updatedAt;
-            saveState(state);
+            const stamp = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            memo.updatedAt = stamp + ' 已保存';
+            if (saveState(state)) {
+              timeSpan.textContent = memo.updatedAt;
+            } else {
+              memo.updatedAt = stamp;
+              timeSpan.textContent = stamp + ' 未保存';
+            }
           });
 
           // Change sticky note color
           card.querySelectorAll('[data-color]').forEach(cBtn => {
             cBtn.addEventListener('click', () => {
-              memo.color = cBtn.getAttribute('data-color');
-              saveState(state);
+              const color = cBtn.getAttribute('data-color');
+              const memos = state.memos.map(m => m === memo ? { ...m, color } : m);
+              if (!saveState({ ...state, memos })) return;
               renderMemos();
             });
           });
 
           // Delete sticky note
           card.querySelector('[data-action="delete-memo"]').addEventListener('click', () => {
-            state.memos = state.memos.filter(m => m.id !== memo.id);
-            saveState(state);
-            renderMemos();
-            showToast('便签已删除');
+            confirmDelete('memos', memo, '便签', memo.content, renderMemos);
           });
 
           container.appendChild(card);
@@ -1692,8 +1881,7 @@
             content: '✨ 新建灵感便签：点击此处直接输入想法...',
             updatedAt: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
           };
-          state.memos.unshift(newMemo);
-          saveState(state);
+          if (!saveState({ ...state, memos: [newMemo, ...state.memos] })) return;
           renderMemos();
           showToast('已新建一张便利贴 📝');
         });
@@ -1705,10 +1893,11 @@
       function copyTextToClipboard(text, btnElement) {
         const triggerSuccess = () => {
           if (btnElement) {
-            const originalHtml = btnElement.innerHTML;
-            btnElement.innerHTML = `<i class="fa-solid fa-check text-emerald-500"></i> <span>已复制</span>`;
-            setTimeout(() => {
-              btnElement.innerHTML = originalHtml;
+            btnElement.originalLabel ??= btnElement.innerHTML;
+            btnElement.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i> <span>已复制</span>';
+            clearTimeout(btnElement.restoreTimer);
+            btnElement.restoreTimer = setTimeout(() => {
+              btnElement.innerHTML = btnElement.originalLabel;
             }, 1600);
           }
           showToast('已复制文案到剪贴板 📋');
@@ -1731,16 +1920,18 @@
         document.body.appendChild(ta);
         ta.select();
         try {
-          document.execCommand('copy');
+          if (!document.execCommand('copy')) throw new Error('copy');
           callback();
-        } catch (err) {
-          showToast('复制失败，请手动选中复制');
+        } catch {
+          showToast('复制失败，请手动选中复制', errorIcon);
+        } finally {
+          ta.remove();
         }
-        document.body.removeChild(ta);
       }
 
       function renderQuotes() {
-        document.getElementById('navQuotesCount').textContent = state.quotes.length;
+        const search = document.getElementById('quoteSearchInput');
+        if (search.value !== state.quoteSearchQuery) search.value = state.quoteSearchQuery;
 
         // Collect all unique tags
         const tagSet = new Set();
@@ -1763,8 +1954,7 @@
           }`;
           pill.textContent = tag === 'ALL' ? '全部标签' : tag;
           pill.addEventListener('click', () => {
-            state.quoteActiveTag = tag;
-            saveState(state);
+            if (!saveState({ ...state, quoteActiveTag: tag })) return;
             renderQuotes();
           });
           tagContainer.appendChild(pill);
@@ -1822,10 +2012,7 @@
           });
 
           card.querySelector('[data-action="delete-quote"]').addEventListener('click', () => {
-            state.quotes = state.quotes.filter(q => q.id !== quote.id);
-            saveState(state);
-            renderQuotes();
-            showToast('已删除该条文案');
+            confirmDelete('quotes', quote, '文案', quote.content, renderQuotes);
           });
 
           listContainer.appendChild(card);
@@ -1848,6 +2035,7 @@
         state.quoteSearchQuery = e.target.value;
         renderQuotes();
       });
+      document.getElementById('quoteSearchInput').addEventListener('change', () => saveState(state));
 
       document.getElementById('addQuoteForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1864,17 +2052,11 @@
           ? rawTags.split(/[\s,，]+/).filter(Boolean).map(t => (t.startsWith('#') ? t : `#${t}`))
           : ['#金句'];
 
-        state.quotes.unshift({
-          id: 'q-' + Date.now(),
-          content,
-          author,
-          tags
-        });
-
+        const quote = { id: 'q-' + Date.now(), content, author, tags };
+        if (!saveState({ ...state, quotes: [quote, ...state.quotes] })) return;
         contentEl.value = '';
         authorEl.value = '';
         tagsEl.value = '';
-        saveState(state);
         renderQuotes();
         showToast('已收录新文案到金句库 ✨');
       });
@@ -1890,20 +2072,19 @@
       };
 
       function renderFinance() {
-        const txs = state.finance.transactions || [];
-        const budget = Number(state.finance.monthlyBudget) || 4500;
+        const txs = state.finance.transactions;
+        const budget = state.finance.monthlyBudget;
+        const budgetCents = Math.max(1, Math.round(budget * 100));
         const today = getTodayStr();
         const currentMonthPrefix = today.slice(0, 7); // YYYY-MM
 
-        document.getElementById('navFinanceCount').textContent = txs.length;
-        document.getElementById('financeTotalRecords').textContent = `共 ${txs.length} 笔`;
 
         let todayExpense = 0;
         let monthExpense = 0;
         let monthIncome = 0;
 
         txs.forEach(t => {
-          const amt = Number(t.amount) || 0;
+          const amt = Math.round(t.amount * 100);
           if (t.type === 'expense') {
             if (t.date === today) todayExpense += amt;
             if ((t.date || '').startsWith(currentMonthPrefix)) monthExpense += amt;
@@ -1912,24 +2093,24 @@
           }
         });
 
-        document.getElementById('financeTodayExpense').textContent = `¥${todayExpense.toFixed(2)}`;
-        document.getElementById('financeMonthExpense').textContent = `¥${monthExpense.toFixed(2)}`;
-        document.getElementById('financeMonthIncome').textContent = `¥${monthIncome.toFixed(2)}`;
+        document.getElementById('financeTodayExpense').textContent = `¥${(todayExpense / 100).toFixed(2)}`;
+        document.getElementById('financeMonthExpense').textContent = `¥${(monthExpense / 100).toFixed(2)}`;
+        document.getElementById('financeMonthIncome').textContent = `¥${(monthIncome / 100).toFixed(2)}`;
 
-        const remaining = budget - monthExpense;
-        const remainRatio = Math.max(0, Math.min(100, (remaining / budget) * 100));
+        const remaining = budgetCents - monthExpense;
+        const remainRatio = Math.max(0, Math.min(100, (remaining / budgetCents) * 100));
 
         const budgetText = document.getElementById('financeBudgetText');
         const budgetBar = document.getElementById('financeBudgetBar');
 
         if (remaining >= 0) {
-          budgetText.textContent = `剩余 ¥${remaining.toFixed(0)} / ¥${budget}`;
+          budgetText.textContent = `剩余 ¥${(remaining / 100).toFixed(2)} / ¥${budget}`;
           budgetBar.style.width = `${remainRatio}%`;
           budgetBar.className = `h-full rounded-full transition-all duration-300 ${
             remainRatio > 30 ? 'bg-emerald-500' : 'bg-amber-500'
           }`;
         } else {
-          budgetText.textContent = `已超支 ¥${Math.abs(remaining).toFixed(0)} / ¥${budget}`;
+          budgetText.textContent = `已超支 ¥${(Math.abs(remaining) / 100).toFixed(2)} / ¥${budget}`;
           budgetBar.style.width = '100%';
           budgetBar.className = 'h-full rounded-full transition-all duration-300 bg-rose-500';
         }
@@ -1945,7 +2126,7 @@
         listContainer.innerHTML = '';
         displayTxs.forEach(tx => {
           const isExp = tx.type === 'expense';
-          const emoji = categoryIcons[tx.category] || '💳';
+          const emoji = Object.hasOwn(categoryIcons, tx.category) ? categoryIcons[tx.category] : '💳';
           const row = document.createElement('div');
           row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 text-xs';
 
@@ -1968,10 +2149,8 @@
           `;
 
           row.querySelector('[data-action="delete-tx"]').addEventListener('click', () => {
-            state.finance.transactions = state.finance.transactions.filter(item => item.id !== tx.id);
-            saveState(state);
-            renderFinance();
-            showToast('已删除一条账单记录');
+            const detail = `${isExp ? '支出' : '收入'} ¥${tx.amount.toFixed(2)} · ${tx.date} · ${tx.note || tx.category}`;
+            confirmDelete('transactions', tx, '账单', detail, renderFinance);
           });
 
           listContainer.appendChild(row);
@@ -1987,16 +2166,16 @@
       });
 
       document.getElementById('saveBudgetBtn').addEventListener('click', () => {
-        const val = parseFloat(document.getElementById('monthlyBudgetInput').value);
-        if (val && val > 0) {
-          state.finance.monthlyBudget = val;
-          saveState(state);
-          renderFinance();
-          const box = document.getElementById('budgetEditorBox');
-          box.classList.add('hidden');
-          box.classList.remove('flex');
-          showToast(`本月预算已更新为 ¥${val}`);
-        }
+        const input = document.getElementById('monthlyBudgetInput');
+        if (!input.reportValidity()) return;
+        const val = input.valueAsNumber;
+        if (!Number.isSafeInteger(val * 100)) return showToast('预算金额过大', errorIcon);
+        if (!saveState({ ...state, finance: { ...state.finance, monthlyBudget: val } })) return;
+        renderFinance();
+        const box = document.getElementById('budgetEditorBox');
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        showToast(`本月预算已更新为 ¥${val}`);
       });
 
       document.getElementById('addFinanceForm').addEventListener('submit', (e) => {
@@ -2006,14 +2185,21 @@
         const amountEl = document.getElementById('financeAmountInput');
         const noteEl = document.getElementById('financeNoteInput');
 
-        const amount = parseFloat(amountEl.value);
+        let amount;
+        try {
+          amount = money(amountEl.valueAsNumber, '金额');
+          const total = state.finance.transactions.reduce((sum, t) => sum + Math.round(t.amount * 100), 0);
+          check(Number.isSafeInteger(total + Math.round(amount * 100)), '金额');
+        } catch {
+          return showToast('请输入有效正金额，最多保留两位小数且累计金额不能超限', errorIcon);
+        }
         const note = noteEl.value.trim();
-        if (!amount || amount <= 0 || !note) return;
+        if (!note) return showToast('请填写账单备注', errorIcon);
 
         const now = new Date();
         const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
-        state.finance.transactions.unshift({
+        const transaction = {
           id: 'f-' + Date.now(),
           type,
           category,
@@ -2021,11 +2207,11 @@
           note,
           date: getTodayStr(),
           time: timeStr
-        });
-
+        };
+        const transactions = [transaction, ...state.finance.transactions];
+        if (!saveState({ ...state, finance: { ...state.finance, transactions } })) return;
         amountEl.value = '';
         noteEl.value = '';
-        saveState(state);
         renderFinance();
         showToast(`记账成功：${category} ${type === 'expense' ? '-' : '+'}¥${amount.toFixed(2)}`);
       });
@@ -2033,45 +2219,67 @@
       // ==========================================
       // 8. EXPORT / IMPORT JSON & RESET DEMO DATA
       // ==========================================
-      function exportDataToJson() {
-        const dataStr = JSON.stringify(state, null, 2);
+      function downloadJson(dataStr, label) {
         const blob = new Blob([dataStr], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `汤圆大王的个人工作站_备份_${getTodayStr()}.json`;
+        a.download = `汤圆大王的个人工作站_${label}_${getTodayStr()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('已成功导出 JSON 备份文件 📦');
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('已请求下载 JSON，请检查下载结果 📦');
       }
+
+      function exportDataToJson() {
+        downloadJson(JSON.stringify(state, null, 2), '备份');
+      }
+
+      document.getElementById('recoverRawBtn').addEventListener('click', () => {
+        if (damaged) downloadJson(storedRaw, '原始数据');
+      });
 
       function triggerImportJson() {
         document.getElementById('jsonFileInput').click();
       }
 
-      document.getElementById('jsonFileInput').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          try {
-            const imported = JSON.parse(evt.target.result);
-            if (!imported || typeof imported !== 'object') {
-              showToast('JSON 格式无效，请检查备份文件', 'fa-solid fa-circle-exclamation text-rose-500');
-              return;
-            }
-            state = Object.assign(getDefaultSeedState(), imported);
-            saveState(state);
-            renderAll();
-            showToast('🎉 数据导入成功，工作台已恢复！');
-          } catch (err) {
-            showToast('解析 JSON 失败，请确认文件格式正确', 'fa-solid fa-circle-exclamation text-rose-500');
-          }
-        };
-        reader.readAsText(file);
+      let importId = 0;
+      document.getElementById('jsonFileInput').addEventListener('change', async e => {
+        const file = e.target.files?.[0];
         e.target.value = '';
+        if (!file) return;
+        const id = ++importId;
+        let raw;
+        try {
+          raw = await file.text();
+        } catch {
+          return showToast('无法读取备份文件，当前数据未更改', errorIcon);
+        }
+        if (id !== importId || confirmCallback) return;
+        let input, candidate;
+        try {
+          input = JSON.parse(raw.replace(/^\uFEFF/, ''));
+          // Roll forward only the imported daily fields. Partial backups leave other modules alone.
+          const restored = advanceDay(normalizeState(input, { ...state, trackingDate: getTodayStr() }));
+          if (!Object.hasOwn(input, 'habits')) restored.habits = state.habits;
+          if (!Object.hasOwn(input, 'waterCups')) restored.waterCups = state.waterCups;
+          if (!Object.hasOwn(input, 'habits') && !Object.hasOwn(input, 'waterCups')) restored.trackingDate = state.trackingDate;
+          candidate = restored;
+        } catch (err) {
+          const reason = err instanceof SyntaxError ? 'JSON 语法' : err.message;
+          return showToast(`备份无效（${reason}），当前数据未更改`, errorIcon);
+        }
+
+        const modules = { waterCups: '饮水', habits: '习惯', todos: '待办', schedules: '日程',
+          memos: '便签', quotes: '文案', finance: '账单' };
+        const names = Object.keys(modules).filter(k => Object.hasOwn(input, k)).map(k => modules[k]);
+        const warning = damaged ? '将覆盖异常原文，请先导出原始数据。' : '建议先导出当前备份。';
+        openConfirmModal('导入 JSON 备份', `将覆盖备份中包含的设置和模块（${names.join('、')}）。${warning}确定继续吗？`, () => {
+          if (!saveState(advanceDay(candidate), true)) return;
+          renderAll();
+          showToast('🎉 数据导入成功，工作台已恢复！');
+        });
       });
 
       ['sidebarExportBtn', 'topExportBtn', 'dataPageExportBtn'].forEach(id => {
@@ -2089,8 +2297,7 @@
           '恢复默认演示数据',
           '确定要将所有模块重置为初始演示数据吗？您当前自定义的修改将被覆盖（建议先导出 JSON 备份）。',
           () => {
-            state = getDefaultSeedState();
-            saveState(state);
+            if (!saveState(getDefaultSeedState(), true)) return;
             renderAll();
             showToast('已恢复初始演示数据 ✨');
           }
@@ -2101,6 +2308,11 @@
       // INITIALIZATION & RENDER ALL
       // ==========================================
       function renderAll() {
+        // Update both badges from the complete collections before rendering individual cards.
+        updateCounts();
+        const editor = document.getElementById('budgetEditorBox');
+        editor.classList.add('hidden');
+        editor.classList.remove('flex');
         applyTheme();
         applySidebarState();
         updateClockAndGreeting();
@@ -2113,18 +2325,40 @@
         renderQuotes();
         renderFinance();
         updateDailyCompletion();
-        updateStorageBadge(JSON.stringify(state));
+        updateStorageBadge();
       }
 
       renderAll();
 
-      // Update real-time clock every second & refresh schedule highlight every minute
-      setInterval(() => {
+      let lastMinute = Math.floor(Date.now() / 60000);
+      let lastDate = getTodayStr();
+      function refreshTime() {
         updateClockAndGreeting();
-        if (new Date().getSeconds() === 0) {
+        const minute = Math.floor(Date.now() / 60000);
+        const today = getTodayStr();
+        if (today !== lastDate) {
+          lastDate = today;
+          const current = advanceDay(state);
+          if (current !== state) {
+            if (!saveState(current)) state = current;
+            renderWaterTracker();
+            renderHabits();
+            updateDailyCompletion();
+          }
+          renderFinance();
+        }
+        if (minute !== lastMinute) {
+          lastMinute = minute;
           renderSchedules();
         }
-      }, 1000);
+      }
+      setInterval(refreshTime, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          refreshTime();
+          tickPomodoro();
+        }
+      });
     })();
   </script>
 </body>
